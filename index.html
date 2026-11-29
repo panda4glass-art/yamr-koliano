@@ -189,7 +189,7 @@ html,button,.chip,.btn,input,select,textarea,label,output{touch-action:manipulat
         <div id="body" contenteditable="true" spellcheck="true" lang="bg"></div>
       </div>
     </div>
-    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 29.11-в</span></div>
+    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 29.11-г</span></div>
   </div>
 </main>
 
@@ -340,7 +340,8 @@ const SPEC = [
    {id:"cart_l", t:"radio", l:"Латерално ФТ", o:GRADE_OPTS},
    {id:"cart_def", t:"check", l:"", text:"Фокален дефект"},
    {id:"cart_def_t", t:"radio", l:"вид", sub:1, o:[["h","Хондрален"],["oh","Остеохондрален"]], show:s=>s.cart_def},
-   {id:"cart_def_loc", t:"select", l:"място", sub:1, o:[["mfc","носеща повърхност – медиален феморален кондил"],["lfc","носеща повърхност – латерален феморален кондил"],["mfcv","вентрална повърхност – медиален феморален кондил"],["lfcv","вентрална повърхност – латерален феморален кондил"],["pat","ставна повърхност на пателата"],["mtp","медиална половина на тибиалното плато"],["ltp","латерална половина на тибиалното плато"]], show:s=>s.cart_def},
+   {id:"cart_def_loc", t:"radio", l:"място", sub:1, o:[["mfc","МФК – носеща"],["lfc","ЛФК – носеща"],["mfcv","МФК – вентрална"],["lfcv","ЛФК – вентрална"],["pat","Ретропателарно"],["mtp","Мед. тиб. плато"],["ltp","Лат. тиб. плато"]], show:s=>s.cart_def},
+   {id:"cart_def_fac", t:"radio", l:"фасета", sub:1, o:[["","—"],["m","Медиална"],["l","Латерална"]], show:s=>s.cart_def && s.cart_def_loc==="pat"},
    {id:"cart_def_sz", t:"pair", l:"размери, мм", sub:1, show:s=>s.cart_def},
  ]},
  {title:"Костен мозък", rows:[
@@ -382,7 +383,7 @@ const D = {
   men_l:"n", men_l_loc:["p"], men_l_type:"", men_l_cyst:false,
   acl:"n", acl_b:"", acl_cyst:false, acl_cyst_loc:"tib", acl_cyst_sz:["",""], pcl:"n",
   cart_rp:"0", cart_tr:"0", cart_m:"0", cart_l:"0",
-  cart_def:false, cart_def_t:"h", cart_def_loc:"mfc", cart_def_sz:["",""],
+  cart_def:false, cart_def_t:"h", cart_def_loc:"mfc", cart_def_fac:"", cart_def_sz:["",""],
   bm_loc:[], bm_sub:false, bm_comp:false, bm_def:false, bm_ost:"",
   mcl:"n", lcl:"n", ret_m:"n", ret_l:"n", wib:"", ext:"n",
   oth:[], bak_sz:["",""], col_sz:["",""], free_f:"", free_c:"", oa:"", rest:false, rec:""
@@ -530,9 +531,11 @@ const CART_GR = {
   "3":"е високостепенно изтънен, с изразени неравности на контура и плитки хондрални дефекти",
   "4":"е изтънен до липсващ, с оформяне на остеохондрални увреди"
 };
-const DEF_LOC = {mfc:"носещата повърхност на медиалния феморален кондил", lfc:"носещата повърхност на латералния феморален кондил",
-  mfcv:"вентралната повърхност на медиалния феморален кондил", lfcv:"вентралната повърхност на латералния феморален кондил",
-  pat:"ставната повърхност на пателата", mtp:"медиалната половина на тибиалното плато", ltp:"латералната половина на тибиалното плато"};
+const DEF_LOC = {mfc:"по носещата повърхност на медиалния феморален кондил", lfc:"по носещата повърхност на латералния феморален кондил",
+  mfcv:"по вентралната повърхност на медиалния феморален кондил", lfcv:"по вентралната повърхност на латералния феморален кондил",
+  pat:"ретропателарно", mtp:"в медиалната половина на тибиалното плато", ltp:"в латералната половина на тибиалното плато"};
+const DEF_FAC = {m:"в медиалната фасета", l:"в латералната фасета"};
+function defLoc(){ let t = DEF_LOC[S.cart_def_loc] || DEF_LOC.mfc; if(S.cart_def_loc==="pat" && DEF_FAC[S.cart_def_fac]) t += " " + DEF_FAC[S.cart_def_fac]; return t; }
 // Локализациите с еднаква степен се обединяват в едно изречение:
 // „в областта на носещата повърхност на медиалния феморален кондил, кореспондиращия участък от тибиалното плато и ретропателарно“
 // short=true – за заключението (без „носещата повърхност на“), както в старите заключения:
@@ -554,7 +557,7 @@ function cartilage(){
   keys.forEach(k=>{ const g=S["cart_"+k]; if(g!=="0") (groups[g]=groups[g]||[]).push(k); });
   const cl = Object.keys(groups).sort((a,b)=>b-a).map(g=>`${cartLocPhrase(groups[g])} хиалинният хрущял ${CART_GR[g]}`);
   let def=null;
-  if(S.cart_def){ def = `${S.cart_def_t==="oh"?"остеохондрален":"хондрален"} дефект с размери ${sz(S.cart_def_sz)} по ${DEF_LOC[S.cart_def_loc]}`; }
+  if(S.cart_def){ def = `${S.cart_def_t==="oh"?"остеохондрален":"хондрален"} дефект с размери ${sz(S.cart_def_sz)} ${defLoc()}`; }
   if(!cl.length && !def) return {f:"Хиалинен хрущял – нормално изобразяване.", c:[]};
   let f = "Хиалинен хрущял – ";
   if(cl.length) f += cl.join("; ")+".";

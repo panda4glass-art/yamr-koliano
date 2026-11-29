@@ -1,0 +1,1300 @@
+<!doctype html><html lang="bg"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>ЯМР коляно</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0d6b84"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ЯМР коляно"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="robots" content="noindex"></head><body>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
+<style>
+:root{
+  --bg:#f3f4f6; --panel:#ffffff; --ink:#1c2230; --muted:#667085; --line:#e2e5ea;
+  --accent:#0d6b84; --accent-ink:#ffffff; --accent-soft:#e2f1f5; --chip:#f2f4f7;
+  --warn:#9a5b06; --warn-soft:#fdf3d8; --ok:#1f7a4d;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111317; --panel:#1a1d23; --ink:#e6e8ec; --muted:#98a1b0; --line:#2b3039;
+    --accent:#4fb4cf; --accent-ink:#081417; --accent-soft:#16323a; --chip:#242931;
+    --warn:#f0b35a; --warn-soft:#3a2d14; --ok:#5fcf98; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111317; --panel:#1a1d23; --ink:#e6e8ec; --muted:#98a1b0; --line:#2b3039;
+  --accent:#4fb4cf; --accent-ink:#081417; --accent-soft:#16323a; --chip:#242931;
+  --warn:#f0b35a; --warn-soft:#3a2d14; --ok:#5fcf98; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0 12px 0 0;font-weight:650;letter-spacing:.2px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.btn{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:8px;padding:6px 10px;
+  font:inherit;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.ghost{background:transparent}
+main{display:grid;grid-template-columns:minmax(0,var(--lp,50fr)) 12px minmax(0,var(--rp,50fr));gap:4px;padding:16px;max-width:1900px;margin:0 auto}
+.splitter{position:relative;cursor:col-resize;touch-action:none;outline:none}
+.splitter::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);background:var(--line);border-radius:2px}
+.splitter:hover::before,.splitter:focus-visible::before,.splitter.drag::before{background:var(--accent);width:4px}
+.splitter .grip{position:sticky;top:45vh;height:46px;width:12px;border-radius:6px;background:var(--panel);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;letter-spacing:-1px}
+.splitter:hover .grip,.splitter.drag .grip{border-color:var(--accent);color:var(--accent)}
+body.resizing{user-select:none;cursor:col-resize}
+@media (max-width:1000px){main{grid-template-columns:1fr}.splitter{display:none}}
+.form{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 8px;font-weight:650}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px;align-items:center;padding:4px 0}
+.row[hidden]{display:none}
+.row>label.l{color:var(--muted);font-size:13px}
+.row.sub>label.l{padding-left:12px}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.form{container-type:inline-size}
+@container (max-width:520px){.row{grid-template-columns:1fr;gap:4px}.row.sub>label.l{padding-left:0}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 11px;
+  font:inherit;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+input[type=text],input[type=number],input[type=date],select,textarea{
+  font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:100%}
+input[type=number].sz{width:70px}
+textarea{min-height:54px;resize:vertical}
+.pair{display:flex;gap:6px;align-items:center}
+.inline{display:flex;gap:8px;flex-wrap:wrap}
+.inline input[type=text]{flex:1;min-width:180px}
+.inline input[type=number]{width:96px}
+.inline input[type=date]{width:160px}
+.right{position:sticky;top:64px;align-self:start;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 80px)}
+@media (max-width:1000px){.right{position:static;max-height:none}}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.warns{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:8px 12px;font-size:13px}
+.warns:empty{display:none}
+.warns ul{margin:0;padding-left:18px}
+.edited{display:none;background:var(--accent-soft);border-radius:10px;padding:8px 12px;font-size:13px;align-items:center;gap:10px}
+.edited.on{display:flex}
+.saved{display:flex;flex-wrap:wrap;background:var(--accent-soft);border-radius:10px;padding:8px 12px;font-size:13px;align-items:center;gap:8px}
+.saved[hidden]{display:none}
+.saved .path{flex:1 1 220px;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.saved .path b{color:var(--ok)}
+.btn.small{padding:4px 9px;font-size:12.5px}
+.setio{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+#setLogoPrev{max-height:48px;max-width:160px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.updbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--warn-soft);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:13px}
+.updbar[hidden]{display:none}
+.updbar span{flex:1 1 200px}
+#btnInstall{border-color:var(--accent);color:var(--accent)}
+.paperwrap{overflow:auto;border-radius:10px;border:1px solid var(--line);background:#e9eaee}
+.paper{background:#fff;color:#000;margin:14px auto;width:680px;padding:26px 32px;box-shadow:0 1px 4px rgba(0,0,0,.15);
+  font:10pt/1.35 Arial,Helvetica,sans-serif}
+.paper .lh img{width:200px;height:auto;display:block}
+.paper .lh p{margin:0;font:bold 10.5pt/1.3 "Times New Roman",serif}
+.paper #body{outline:none;margin-top:14px}
+.paper #body p{margin:0 0 2px}
+.paper #body p.h{margin-top:10px;font-size:10.5pt}
+.paper #body p.gap{margin-top:16px}
+.paper #body p.ft{white-space:pre-wrap;tab-size:1.25cm;-moz-tab-size:1.25cm;min-height:1.35em}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);
+  padding:8px 14px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);width:min(680px,94vw)}
+dialog h3{margin:0 0 10px}
+dialog label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+dialog textarea{min-height:70px}
+.hint{font-size:12px;color:var(--muted)}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:12px}
+
+/* ===================== iPhone / мобилна версия ===================== */
+html{-webkit-text-size-adjust:100%}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+header{top:env(safe-area-inset-top,0px);flex-wrap:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+header h1{flex:none}
+.presets{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
+.presets::-webkit-scrollbar{display:none}
+.right .paperwrap{flex:1;min-height:0}
+.btn.share{display:none}
+.can-share .btn.share{display:inline-block}
+/* по-широк праг за 2 колони: iPhone хоризонтално (и външен монитор) показва форма + текст едно до друго */
+@media (max-width:1000px) and (min-width:760px){
+  main{grid-template-columns:minmax(0,var(--lp,50fr)) 12px minmax(0,var(--rp,50fr))}
+  .splitter{display:block}
+  .right{position:sticky;top:64px;max-height:calc(100vh - 76px)}
+}
+@media (max-width:759px){
+  main{padding:10px 10px 90px}
+  .splitter{display:none}
+  .right .actions{display:none}
+  header{flex-wrap:wrap;row-gap:8px}
+  header h1{flex:1}
+  .presets{order:3;flex:0 0 100%}
+  .zoomctl{display:none}   /* на телефона мащабът не е нужен; на външен монитор (≥760 px) остава */
+}
+@media (pointer:coarse){ .right>.hint{display:none} }
+/* сензорен екран – по-големи цели за пръст; 16px в полетата, за да не зумира Safari */
+@media (pointer:coarse){
+  .chip{padding:8px 14px;font-size:14px;min-height:38px}
+  .btn{padding:9px 13px;min-height:40px}
+  input[type=text],input[type=number],input[type=date],select,textarea{font-size:calc(16px / var(--uiz,1));padding:8px 10px}
+  input[type=number].sz{width:84px}
+}
+/* без двукратно докосване за увеличение – страницата не скача при бързи натискания */
+html,button,.chip,.btn,input,select,textarea,label,output{touch-action:manipulation}
+/* мащаб на интерфейса (само за това устройство) */
+.zoomctl{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--chip);flex:none}
+.zoomctl button{border:none;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1;width:30px;height:28px;border-radius:6px;cursor:pointer}
+.zoomctl button:hover,.zoomctl button:focus-visible{background:var(--panel);outline:none;box-shadow:0 0 0 2px var(--accent)}
+.zoomctl output{min-width:44px;text-align:center;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--muted);cursor:pointer;user-select:none}
+.right{max-height:calc(100vh / var(--uiz,1) - 80px)}
+@media (max-width:759px){ .right{max-height:none} }
+.mbar{display:none}
+@media (max-width:759px){
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:15;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+    background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+  .mbar .btn{flex:1;text-align:center}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+</style>
+<header>
+  <h1>ЯМР коляно</h1>
+  <div class="presets" id="presets"></div>
+  <div class="zoomctl" id="zoomCtl" title="Мащаб на екрана – пази се за това устройство">
+    <button type="button" id="zOut" aria-label="Намали мащаба">−</button>
+    <output id="zVal" title="Натисни за 100%">100%</output>
+    <button type="button" id="zIn" aria-label="Увеличи мащаба">+</button>
+  </div>
+  <button class="btn ghost" id="btnNew" title="Изчиства пациента и находките">Нов пациент</button>
+  <button class="btn ghost" id="btnInstall" hidden title="Отделен прозорец с икона; записва отчетите направо в архивната папка">Инсталирай като приложение</button>
+  <button class="btn ghost" id="btnSettings">Настройки</button>
+</header>
+
+<main>
+  <div class="form" id="form"></div>
+
+  <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" tabindex="0"
+       title="Влачи, за да смениш ширината. Двоен клик – по равно."><div class="grip">⋮⋮</div></div>
+
+  <div class="right">
+    <div class="actions">
+      <button class="btn primary" id="btnDocx" title="Ctrl+S">Запази .docx (с бланка)</button>
+      <button class="btn" id="btnCopy" title="Ctrl+Shift+C">Копирай текста</button>
+      <button class="btn share" id="btnShare">Сподели .docx (WhatsApp…)</button>
+    </div>
+    <div class="warns" id="warns"></div>
+    <div class="updbar" id="updBar" hidden role="status"><span>Има нова версия на генератора.</span><button class="btn small primary" id="btnUpd">Обнови</button></div>
+    <div class="saved" id="savedLine" hidden role="status" aria-live="polite"><span class="path" id="savedPath"></span>
+      <button class="btn small" id="btnOpenDoc">Отвори в Word</button><button class="btn small" id="btnShowDir">Покажи в папката</button></div>
+    <div class="edited" id="edited">Има ръчни корекции в текста – промените във формата не се прилагат.
+      <button class="btn" id="btnRegen">Генерирай отново</button></div>
+    <div class="paperwrap">
+      <div class="paper">
+        <div class="lh" id="lh"></div>
+        <div id="body" contenteditable="true" spellcheck="true" lang="bg"></div>
+      </div>
+    </div>
+    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 29.11-б</span></div>
+  </div>
+</main>
+
+<datalist id="clinList">
+  <option value="Травма на коляното. Болка и оток.">
+  <option value="Болка в коляното при натоварване.">
+  <option value="Съмнение за менискално увреждане.">
+  <option value="Съмнение за увреждане на предната кръстосана връзка.">
+  <option value="Контрола след артроскопия.">
+  <option value="Контрола след реконструкция на предната кръстосана връзка.">
+  <option value="Гонартроза. Оценка на ставните структури.">
+</datalist>
+<datalist id="recList">
+  <option value="Препоръчва се консултация с ортопед.">
+  <option value="Препоръчва се контролно МРТ изследване след 3 месеца.">
+  <option value="При клинични показания – МРТ на апарат с по-висока сила на магнитното поле.">
+  <option value="Препоръчва се рентгенография на колянната става в две проекции.">
+</datalist>
+
+<dialog id="dlg">
+  <h3>Настройки</h3>
+  <div class="hint">Запазват се само в този браузър, на това устройство.</div>
+  <div class="setio">
+    <button class="btn" type="button" id="setImport">Импорт на настройки…</button>
+    <button class="btn" type="button" id="setExport">Експорт на настройки</button>
+    <input type="file" id="setImportFile" accept=".json,application/json" hidden>
+  </div>
+  <label>Лого (горе вляво на бланката)</label>
+  <div class="setio"><img id="setLogoPrev" alt="" hidden>
+    <button class="btn" type="button" id="setLogoPick">Избери снимка…</button>
+    <button class="btn ghost" type="button" id="setLogoDel">Махни логото</button>
+    <input type="file" id="setLogoFile" accept="image/*" hidden></div>
+  <label for="setLh">Бланка (редове под логото)</label>
+  <textarea id="setLh"></textarea>
+  <label for="setTech">Техника</label>
+  <textarea id="setTech"></textarea>
+  <label for="setFoot">Подписи (всеки ред отделно; клавиш Tab в началото на реда го мести надясно, празен ред = разстояние)</label>
+  <textarea id="setFoot"></textarea>
+  <label for="setScale">Скала за хондропатия (по избор, напр. „по модифицираната класификация на Outerbridge“)</label>
+  <input type="text" id="setScale">
+  <div id="setDirRow" hidden>
+    <label>Архивна папка за запис направо (Edge/Chrome на компютъра)</label>
+    <div class="setio"><span id="setDirName" class="hint">не е избрана</span>
+      <button class="btn" type="button" id="setDirPick">Избери папка…</button>
+      <button class="btn ghost" type="button" id="setDirClear">Без папка</button></div>
+    <div class="hint">Избери <b>P:\Artoscan</b>. Отчетите отиват в подпапка ММ-ГГГГ по датата на изследването.</div>
+  </div>
+  <div id="setArchRow" hidden>
+    <label for="setArch">Архивна папка (в приложението отчетите се записват направо тук, в подпапка ММ-ГГГГ по датата на изследването; празно = пита с прозорец)</label>
+    <input type="text" id="setArch" placeholder="P:\Artoscan" spellcheck="false">
+  </div>
+  <label style="margin-top:12px;color:var(--ink)"><input type="checkbox" id="setDlMode"> Запис чрез изтегляне на това устройство (ако прозорецът за запис не работи; Chrome записва в папката за изтегляния или пита къде)</label>
+  <div class="actions" style="margin-top:14px;justify-content:flex-end">
+    <button class="btn ghost" id="setReset">Фабрични</button>
+    <button class="btn" id="setCancel" autofocus>Отказ</button>
+    <button class="btn primary" id="setSave">Запази</button>
+  </div>
+</dialog>
+<dialog id="saveErr">
+  <h3 id="saveErrTitle">Файлът НЕ е записан</h3>
+  <div id="saveErrMsg"></div>
+  <div class="hint" id="saveErrTech" style="margin-top:8px"></div>
+  <label id="saveErrAlwaysRow" style="display:none;margin-top:10px;color:var(--ink)"><input type="checkbox" id="saveErrAlways"> Винаги чрез изтегляне на този компютър (смяна: Настройки)</label>
+  <div class="actions" style="margin-top:14px;justify-content:flex-end">
+    <button class="btn ghost" id="saveErrDl">Изтегли</button>
+    <button class="btn" id="saveErrClose">Затвори</button>
+    <button class="btn primary" id="saveErrRetry" autofocus>Опитай пак</button>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+<nav class="mbar" id="mbar">
+  <button class="btn" id="mJump">Текст ↓</button>
+  <button class="btn" id="mCopy">Копирай</button>
+  <button class="btn primary" id="mShare">Сподели .docx</button>
+</nav>
+
+<script>/* Всяка неочаквана грешка се показва на екрана (вместо „нищо не се случва“) */
+(function(){ function show(t){ var d=document.createElement("div"); d.title="Клик – скрий";
+  d.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#b00020;color:#fff;padding:8px 12px;font:14px/1.4 system-ui,sans-serif;cursor:pointer;white-space:pre-wrap";
+  d.textContent="Грешка в генератора (изпрати ми този текст): "+t; d.onclick=function(){d.remove();};
+  (document.body||document.documentElement).appendChild(d); }
+  addEventListener("error",function(e){ if(/ResizeObserver loop/i.test(e.message||"")) return; show((e.message||"")+" – ред "+(e.lineno||"?")); });
+  addEventListener("unhandledrejection",function(e){ var r=e.reason; show(r&&r.name?r.name+": "+r.message:String(r)); });
+})();</script>
+<script>
+"use strict";
+/* ============================ ЛОГО (вградено) ============================ */
+let LOGO_B64 = "";   // логото идва от настройките на устройството (импорт), не от кода
+
+/* ============================ НАСТРОЙКИ ============================ */
+const SET_DEFAULT = {
+  lh: "",
+  tech: "Сагитални и коронарни срезове със SE техника – Т1 образи.\nАксиални Т2 образи.\nКоронарни STIR образи.",
+  // Подписи: всеки ред отделно; табулация (Tab) в началото на реда = отместване 1,25 см, както в Word
+  foot: "",
+  scale: "",
+  logo: "", logoW: 0, logoH: 0
+};
+const SET_KEY = "mriKneeSettings_v2";
+function loadSettings(){
+  try{ const s = JSON.parse(localStorage.getItem(SET_KEY)||"null"); if(s) return Object.assign({},SET_DEFAULT,s); }catch(e){}
+  return Object.assign({},SET_DEFAULT);
+}
+let SET = loadSettings(); LOGO_B64 = SET.logo || "";
+function saveSettings(){
+  try{ localStorage.setItem(SET_KEY, JSON.stringify(SET)); return localStorage.getItem(SET_KEY)===JSON.stringify(SET); }catch(e){ return false; }
+}
+
+/* ============================ ОПЦИИ ============================ */
+const MEN_OPTS = [["n","Норма"],["deg","Дегенерация"],["sus","Суспектно скъсване"],["tear","Скъсване"],["cx","Дефигуриран + скъсване"],["bh","Дръжка на ведро"],["pm","След менисцектомия"]];
+const TYPE_OPTS = [["","—"],["h","Хоризонтално"],["v","Вертикално"],["r","Радиално"],["o","Косо"],["c","Комплексно"],["root","На корена"]];
+const LOC_OPTS = [["a","Преден рог"],["b","Тяло"],["p","Заден рог"]];
+const GRADE_OPTS = [["0","—"],["1","I"],["2","II"],["3","III"],["4","IV"]];
+const needLoc = st => ["deg","sus","tear","cx","pm"].includes(st);
+
+const SPEC = [
+ {title:"Пациент и изследване", rows:[
+   {id:"pt", t:"patient"},
+   {id:"side", t:"radio", l:"Крайник", o:[["Д","Десен"],["Л","Ляв"]]},
+   {id:"clin", t:"text", l:"Клинични данни", ph:"насочваща диагноза / клиничен въпрос", list:"clinList"},
+   {id:"qual", t:"radio", l:"Качество", o:[["ok","Без забележки"],["mot","Артефакти от движение"]]},
+ ]},
+ {title:"Ставен излив", rows:[
+   {id:"eff", t:"radio", l:"Излив", o:[["none","Няма значим"],["small","Малък"],["eff","Ставен излив"],["big","Изразен"]]},
+ ]},
+ {title:"Менискуси", rows:[
+   {id:"men_m", t:"radio", l:"Медиален", o:MEN_OPTS},
+   {id:"men_m_loc", t:"multi", l:"локализация", sub:1, o:LOC_OPTS, show:s=>needLoc(s.men_m)},
+   {id:"men_m_type", t:"radio", l:"тип", sub:1, o:TYPE_OPTS, show:s=>["tear","cx"].includes(s.men_m)},
+   {id:"men_m_cyst", t:"check", l:"", sub:1, text:"Параменискална киста", show:s=>s.men_m!=="n"},
+   {id:"men_l", t:"radio", l:"Латерален", o:MEN_OPTS},
+   {id:"men_l_loc", t:"multi", l:"локализация", sub:1, o:LOC_OPTS, show:s=>needLoc(s.men_l)},
+   {id:"men_l_type", t:"radio", l:"тип", sub:1, o:TYPE_OPTS, show:s=>["tear","cx"].includes(s.men_l)},
+   {id:"men_l_cyst", t:"check", l:"", sub:1, text:"Параменискална киста", show:s=>s.men_l!=="n"},
+ ]},
+ {title:"Кръстосани връзки", rows:[
+   {id:"acl", t:"radio", l:"Предна (ПКВ)", o:[["n","Норма"],["deg","Дегенеративни промени"],["muc","Мукоидна дегенерация"],["part","Частично скъсване"],["fib","Само отделни фибри"],["tib","Фибри само до тибиалната инсерция"],["fem","Липсва феморално"],["abs","Не се изобразява"],["rn","Пластика – норма"],["rc","Пластика – промени в графта"]]},
+   {id:"acl_b", t:"radio", l:"засегнато снопче", sub:1, o:[["","—"],["am","Антеромедиално"],["pl","Постеролатерално"]], show:s=>s.acl==="part"},
+   {id:"acl_cyst", t:"check", l:"", sub:1, text:"Интраосална ганглиозна киста", show:s=>s.acl==="muc"},
+   {id:"acl_cyst_loc", t:"radio", l:"място", sub:1, o:[["tib","Тибиално залавно място"],["fem","Феморално залавно място"]], show:s=>s.acl==="muc" && s.acl_cyst},
+   {id:"acl_cyst_sz", t:"pair", l:"размери, мм", sub:1, show:s=>s.acl==="muc" && s.acl_cyst},
+   {id:"pcl", t:"radio", l:"Задна (ЗКВ)", o:[["n","Норма"],["deg","Дегенеративни"],["part","Частично скъсване"],["tear","Скъсване"]]},
+ ]},
+ {title:"Хиалинен хрущял", rows:[
+   {id:"cart_rp", t:"radio", l:"Ретропателарно", o:GRADE_OPTS},
+   {id:"cart_tr", t:"radio", l:"Трохлея", o:GRADE_OPTS},
+   {id:"cart_m", t:"radio", l:"Медиално ФТ", o:GRADE_OPTS},
+   {id:"cart_l", t:"radio", l:"Латерално ФТ", o:GRADE_OPTS},
+   {id:"cart_def", t:"check", l:"", text:"Фокален дефект"},
+   {id:"cart_def_t", t:"radio", l:"вид", sub:1, o:[["h","Хондрален"],["oh","Остеохондрален"]], show:s=>s.cart_def},
+   {id:"cart_def_loc", t:"select", l:"място", sub:1, o:[["mfc","носеща повърхност – медиален феморален кондил"],["lfc","носеща повърхност – латерален феморален кондил"],["mfcv","вентрална повърхност – медиален феморален кондил"],["lfcv","вентрална повърхност – латерален феморален кондил"],["pat","ставна повърхност на пателата"],["mtp","медиална половина на тибиалното плато"],["ltp","латерална половина на тибиалното плато"]], show:s=>s.cart_def},
+   {id:"cart_def_sz", t:"pair", l:"размери, мм", sub:1, show:s=>s.cart_def},
+ ]},
+ {title:"Костен мозък", rows:[
+   {id:"bm_loc", t:"multi", l:"Едем", o:[["mfc","МФК"],["lfc","ЛФК"],["mtp","Медиално тиб. плато"],["ltp","Латерално тиб. плато"],["dltp","Дорзолатерално тиб. плато"],["pat","Патела"]]},
+   {id:"bm_sub", t:"check", l:"", sub:1, text:"Субхондрално", show:s=>s.bm_loc.length>0},
+   {id:"bm_comp", t:"check", l:"", sub:1, text:"Компресия на кортикалния слой", show:s=>s.bm_loc.length>0},
+   {id:"bm_ost", t:"radio", l:"Остеофити", o:[["","Няма"],["n","Начални"],["e","Изразени"]]},
+ ]},
+ {title:"Колатерални връзки", rows:[
+   {id:"mcl", t:"radio", l:"Медиална (МКВ)", o:[["n","Норма"],["ed","Едем около връзката"],["part","Частично скъсване"],["spl","Разслоена"],["hi","Само отделни фибри"]]},
+   {id:"lcl", t:"radio", l:"Латерална (ЛКВ)", o:[["n","Норма"],["ed","Едем около връзката"],["part","Частично скъсване"]]},
+ ]},
+ {title:"Пателофеморално и екстензорен механизъм", rows:[
+   {id:"ret_m", t:"radio", l:"Мед. ретинакулум", o:[["n","Норма"],["part","Частично скъсване"]]},
+   {id:"ret_l", t:"radio", l:"Лат. ретинакулум", o:[["n","Норма"],["part","Частично скъсване"]]},
+   {id:"wib", t:"radio", l:"Патела (Wiberg)", o:[["","—"],["I","I"],["II","II"],["III","III"]]},
+   {id:"ext", t:"radio", l:"Пателарен лигамент", o:[["n","Норма"],["deg","Дегенеративни промени"],["apex","Apex patellae"],["osd","Осгуд–Шлатер (прекарано)"]]},
+ ]},
+ {title:"Други", rows:[
+   {id:"oth", t:"multi", l:"Находки", o:[["plica","Медиопателарна плика"],["plica2","Медио- + инфрапателарна плика"],["hoffa","Фиброза в тялото на Хофа"],["syn","Синовит"],["pop","Възпаление m. popliteus"],["baker","Бейкърова киста"],["coll","Колекция в поплитеалната ямка"]]},
+   {id:"bak_sz", t:"pair", l:"Бейкърова киста, мм", sub:1, show:s=>s.oth.includes("baker")},
+   {id:"col_sz", t:"pair", l:"Колекция, мм", sub:1, show:s=>s.oth.includes("coll")},
+   {id:"free_f", t:"area", l:"Свободен текст – находка", ph:"Добавя се в края на находката"},
+ ]},
+ {title:"Заключение", rows:[
+   {id:"oa", t:"radio", l:"Остеоартрит (обобщение)", o:[["","—"],["начален","Начален"],["умерен","Умерен"],["изразен","Изразен"]]},
+   {id:"rest", t:"check", l:"", text:"„Нормално изобразяване на останалите интра- и екстраартикуларни структури“"},
+   {id:"free_c", t:"area", l:"Свободен текст – заключение", ph:"Добавя се в края на заключението"},
+   {id:"rec", t:"text", l:"Препоръка", ph:"по избор", list:"recList"},
+ ]},
+];
+
+/* ============================ СЪСТОЯНИЕ ============================ */
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+const D = {
+  name:"", age:"", date:todayStr(), side:"Д", clin:"", qual:"ok", eff:"none",
+  men_m:"n", men_m_loc:["p"], men_m_type:"", men_m_cyst:false,
+  men_l:"n", men_l_loc:["p"], men_l_type:"", men_l_cyst:false,
+  acl:"n", acl_b:"", acl_cyst:false, acl_cyst_loc:"tib", acl_cyst_sz:["",""], pcl:"n",
+  cart_rp:"0", cart_tr:"0", cart_m:"0", cart_l:"0",
+  cart_def:false, cart_def_t:"h", cart_def_loc:"mfc", cart_def_sz:["",""],
+  bm_loc:[], bm_sub:false, bm_comp:false, bm_ost:"",
+  mcl:"n", lcl:"n", ret_m:"n", ret_l:"n", wib:"", ext:"n",
+  oth:[], bak_sz:["",""], col_sz:["",""], free_f:"", free_c:"", oa:"", rest:false, rec:""
+};
+const clone = o => JSON.parse(JSON.stringify(o));
+let S = clone(D);
+
+const PRESETS = [
+  {n:"Норма", p:{}},
+  {n:"ЗР ММ + хондропатия II", p:{eff:"small", men_m:"tear", men_m_loc:["p"], cart_m:"2", oth:["plica"]}},
+  {n:"Дръжка на ведро", p:{eff:"small", men_m:"bh", cart_m:"2", oth:["plica"]}},
+  {n:"Скъсване ПКВ", p:{eff:"eff", acl:"fib", men_m:"sus", men_m_loc:["p"], mcl:"part", cart_rp:"2", bm_loc:["lfc","dltp"], oth:["plica"]}},
+  {n:"МКВ", p:{eff:"eff", mcl:"hi", cart_rp:"2", bm_loc:["lfc"]}},
+  {n:"След пластика ПКВ", p:{eff:"small", acl:"rn", men_m:"pm", men_m_loc:["p"], cart_m:"2"}},
+  {n:"Плика", p:{cart_rp:"2", oth:["plica"], rest:true}},
+  {n:"Остеоартрит", p:{eff:"eff", men_m:"cx", men_m_loc:["a","p"], men_l:"deg", men_l_loc:["a","p"], acl:"deg", cart_m:"4", cart_rp:"3", bm_loc:["mfc","mtp"], bm_sub:true, bm_ost:"e", oth:["syn"], oa:"умерен"}},
+];
+
+/* ============================ ПОМОЩНИ ============================ */
+const $ = id => document.getElementById(id);
+const cap = s => s ? s.charAt(0).toUpperCase()+s.slice(1) : s;
+const low = s => s ? s.charAt(0).toLowerCase()+s.slice(1) : s;
+const joinAnd = a => a.length<=1 ? (a[0]||"") : a.slice(0,-1).join(", ")+" и "+a[a.length-1];
+const endDot = s => { s=(s||"").trim(); return !s ? s : (/[.!?…]$/.test(s) ? s : s+"."); };
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const ROM = {"1":"I","2":"II","3":"III","4":"IV"};
+const fmtDate = iso => { if(!iso) return ""; const [y,m,d]=iso.split("-"); return d+"-"+m+"-"+y; };
+const sz = p => (p && p[0] && p[1]) ? p[0]+"/"+p[1]+" мм" : (p && p[0] ? p[0]+" мм" : "…/… мм");
+
+/* ---------- менискуси ---------- */
+const MEN = {m:{adj:"медиалния менискус"}, l:{adj:"латералния менискус"}};
+function locOne(locs){
+  const k = ["a","b","p"].filter(x=>locs.includes(x)).join("") || "p";
+  return ({
+    p:{g:"задния рог", s:"задният рог", pl:false},
+    a:{g:"предния рог", s:"предният рог", pl:false},
+    b:{g:"тялото", s:"тялото", pl:false},
+    ap:{g:"двата рога", s:"двата рога", pl:true},
+    bp:{g:"тялото и задния рог", s:"тялото и задният рог", pl:true},
+    ab:{g:"предния рог и тялото", s:"предният рог и тялото", pl:true},
+    abp:{g:"рогата и тялото", s:"рогата и тялото", pl:true}
+  })[k];
+}
+function locBoth(locs){
+  const k = ["a","b","p"].filter(x=>locs.includes(x)).join("") || "p";
+  const g = ({p:"задните рогове", a:"предните рогове", b:"телата", ap:"рогата", bp:"телата и задните рогове", ab:"предните рогове и телата", abp:"рогата и телата"})[k];
+  return {g, s:g, pl:true};
+}
+const TYPE_ADJ = {h:"хоризонтално", v:"вертикално надлъжно", r:"радиално", o:"косо", c:"комплексно"};
+
+function menText(st, locs, type, cyst, who){ // who: "m" | "l" | "both"
+  const a = who==="both" ? "двата менискуса" : MEN[who].adj;
+  const L = who==="both" ? locBoth(locs) : locOne(locs);
+  const pl = L.pl || who==="both";
+  let f="", c=null;
+  switch(st){
+    case "deg":
+      f = `в ${L.g} на ${a} се ${pl?"виждат ивици":"вижда ивица"} на повишен сигнален интензитет (СИ), без достигане до артикулиращите повърхности`;
+      c = {t:`дегенеративни промени в ${L.g} на ${a}`, mrt:true}; break;
+    case "sus":
+      f = `в ${L.g} на ${a} се ${pl?"виждат фокуси":"вижда фокус"} на повишен сигнален интензитет (СИ), без видимо прекъсване на тибиалната артикулираща повърхност`;
+      c = {t:`находката в ${L.g} на ${a} е суспектна за скъсване`, mrt:false}; break;
+    case "tear":
+      f = `в ${L.g} на ${a} се ${pl?"виждат ивици":"вижда ивица"} на повишен сигнален интензитет (СИ), ${pl?"свързани":"свързана"} с прекъсване на тибиалната артикулираща повърхност`;
+      break;
+    case "cx":
+      f = `${L.s} на ${a} се ${pl?"виждат":"вижда"} с неправилна форма, намалени размери и ${pl?"фокуси":"фокус"} на повишен сигнален интензитет (СИ), ${pl?"свързани":"свързан"} с прекъсване на субстанцията ${who==="both"?"им":"му"}`;
+      break;
+    case "bh":
+      f = `на коронарните образи се вижда прекъсване на субстанцията на ${a}, с отделяне на фрагмент по посока на интеркондиларната ямка`;
+      c = {t:`скъсване на ${a} тип „дръжка на ведро“`, mrt:true}; break;
+    case "pm":
+      f = `нормално изобразяване на остатъка от ${L.g} на ${a}`;
+      c = {t:`състояние след парциална менисцектомия на ${a}`, mrt:false}; break;
+  }
+  if(st==="tear"||st==="cx"){
+    if(type==="root") c = {t:`скъсване на корена на ${L.g} на ${a}`, mrt:true, tear:false};
+    else c = {t:`${type?TYPE_ADJ[type]+" ":""}скъсване на ${L.g} на ${a}`, mrt:true, tear:!type && !cyst, loc:L.g, a};
+  }
+  if(cyst){ f += ", с наличие на параменискална киста периферно"; if(c) c.t += " и параменискална киста"; }
+  return {f, c};
+}
+function menisci(){
+  const M={st:S.men_m, loc:S.men_m_loc, ty:S.men_m_type, cy:S.men_m_cyst};
+  const Lt={st:S.men_l, loc:S.men_l_loc, ty:S.men_l_type, cy:S.men_l_cyst};
+  const sameLoc = JSON.stringify([...M.loc].sort())===JSON.stringify([...Lt.loc].sort());
+  if(M.st==="n" && Lt.st==="n") return {f:"Менискуси – нормално хомогенно безсигнални се изобразяват рогата и телата на двата менискуса.", c:[]};
+  if(M.st===Lt.st && !["bh","pm"].includes(M.st) && sameLoc && M.ty===Lt.ty && M.cy===Lt.cy){
+    const r = menText(M.st, M.loc, M.ty, M.cy, "both");
+    return {f:`Менискуси – ${r.f}.`, c:r.c?[r.c]:[]};
+  }
+  const parts=[], cs=[];
+  if(M.st!=="n"){ const r=menText(M.st,M.loc,M.ty,M.cy,"m"); parts.push(r.f); if(r.c) cs.push(r.c); }
+  else parts.push("нормално хомогенно безсигнален се изобразява медиалният менискус");
+  if(Lt.st!=="n"){ const r=menText(Lt.st,Lt.loc,Lt.ty,Lt.cy,"l"); parts.push(r.f); if(r.c) cs.push(r.c); }
+  else parts.push("нормално хомогенно безсигнален се изобразява латералният менискус");
+  // нормалният менискус – след патологичния
+  if(M.st==="n") parts.reverse();
+  // две скъсвания без уточнен тип -> едно изречение в заключението
+  let cc = cs;
+  if(cs.length===2 && cs[0].tear && cs[1].tear){
+    cc = [{t:`скъсване на ${cs[0].loc} на ${cs[0].a} и на ${cs[1].loc} на ${cs[1].a}`, mrt:true}];
+  }
+  return {f:"Менискуси – "+parts[0]+". "+parts.slice(1).map(cap).join(". ")+".", c:cc};
+}
+
+/* ---------- кръстосани връзки ---------- */
+function cruciates(){
+  const cs=[]; let a="";
+  const bAff = S.acl_b==="am"?"антеромедиалното":"постеролатералното", bOth = S.acl_b==="am"?"постеролатералното":"антеромедиалното";
+  switch(S.acl){
+    case "deg": a="неравномерно изтънена, с неравен контур и фокуси на променен сигнален интензитет (СИ) се изобразява предната кръстосана връзка"; cs.push({t:"дегенеративни промени по хода на предната кръстосана връзка", mrt:true}); break;
+    case "muc": {
+      a="предната кръстосана връзка се изобразява дифузно задебелена, със запазен ход и ориентация и с повишен сигнален интензитет (СИ) на Т1 и STIR образите, като фибрите ѝ се проследяват в непрекъснатост";
+      const cl = S.acl_cyst_loc==="fem" ? "феморалното" : "тибиалното";
+      if(S.acl_cyst) a+=`. В областта на ${cl} ѝ залавно място се вижда интраосална кистозна формация с размери ${sz(S.acl_cyst_sz)}`;
+      cs.push({t:"мукоидна дегенерация на предната кръстосана връзка"+(S.acl_cyst?`, с интраосална ганглиозна киста в областта на ${cl} ѝ залавно място`:""), mrt:true}); break;
+    }
+    case "part": a="предната кръстосана връзка се изобразява неравномерно изтънена, с неравен контур и фокуси на повишен сигнален интензитет (СИ), като част от фибрите се проследяват в непрекъснатост";
+      if(S.acl_b) a+=`. Ясно се проследява ${bOth} снопче, с високосигнални промени по хода на ${bAff} снопче`;
+      cs.push({t:"частично скъсване на предната кръстосана връзка"+(S.acl_b?` (${bAff} снопче)`:""), mrt:true}); break;
+    case "fib": a="от предната кръстосана връзка се изобразяват само отделни фибри"; cs.push({t:"скъсване на предната кръстосана връзка", mrt:true}); break;
+    case "tib": a="от предната кръстосана връзка се изобразяват само фибри в близост до тибиалната ѝ инсерция"; cs.push({t:"скъсване на предната кръстосана връзка", mrt:true}); break;
+    case "fem": a="предната кръстосана връзка не се изобразява в областта на феморалното си залавно място"; cs.push({t:"скъсване на предната кръстосана връзка в областта на феморалното ѝ залавно място", mrt:true}); break;
+    case "abs": a="предната кръстосана връзка не се изобразява"; cs.push({t:"пълно скъсване на предната кръстосана връзка", mrt:true}); break;
+    case "rn": a="нормално изобразяване на реконструираната предна кръстосана връзка"; cs.push({t:"състояние след реконструкция на предната кръстосана връзка – нормално изобразяване на графта", mrt:false}); break;
+    case "rc": a="реконструираната предна кръстосана връзка се изобразява с неравен контур и фокуси на повишен сигнален интензитет (СИ) по хода си"; cs.push({t:"промени по хода на графта след реконструкция на предната кръстосана връзка", mrt:true}); break;
+  }
+  let p="";
+  switch(S.pcl){
+    case "deg": p="задната кръстосана връзка се изобразява задебелена, с фокуси на повишен сигнален интензитет (СИ)"; cs.push({t:"дегенеративни промени по хода на задната кръстосана връзка", mrt:true}); break;
+    case "part": p="задната кръстосана връзка се изобразява задебелена, с неравен контур и високосигнални промени по хода си"; cs.push({t:"частично скъсване на задната кръстосана връзка", mrt:true}); break;
+    case "tear": p="задната кръстосана връзка не се проследява в непрекъснатост"; cs.push({t:"скъсване на задната кръстосана връзка", mrt:true}); break;
+  }
+  if(S.acl==="n" && S.pcl==="n") return {f:"Кръстосани връзки – нормално изобразяване.", c:[]};
+  const first = S.acl==="n" ? "нормално изобразяване на предната кръстосана връзка" : a;
+  const second = S.pcl==="n" ? "ЗКВ – нормално изобразяване" : cap(p);
+  return {f:`Кръстосани връзки – ${first}. ${second}.`, c:cs};
+}
+
+/* ---------- хрущял ---------- */
+const CART_GR = {
+  "1":"е с повишен сигнален интензитет и неравномерно задебелен, без нарушение на контура",
+  "2":"е неравномерно изтънен, с неравности на контура",
+  "3":"е високостепенно изтънен, с изразени неравности на контура и плитки хондрални дефекти",
+  "4":"е изтънен до липсващ, с оформяне на остеохондрални увреди"
+};
+const DEF_LOC = {mfc:"носещата повърхност на медиалния феморален кондил", lfc:"носещата повърхност на латералния феморален кондил",
+  mfcv:"вентралната повърхност на медиалния феморален кондил", lfcv:"вентралната повърхност на латералния феморален кондил",
+  pat:"ставната повърхност на пателата", mtp:"медиалната половина на тибиалното плато", ltp:"латералната половина на тибиалното плато"};
+// Локализациите с еднаква степен се обединяват в едно изречение:
+// „в областта на носещата повърхност на медиалния феморален кондил, кореспондиращия участък от тибиалното плато и ретропателарно“
+// short=true – за заключението (без „носещата повърхност на“), както в старите заключения:
+// „Хондропатия III степен в областта на медиалния феморален кондил и кореспондиращия участък от тибиалното плато“
+function cartLocPhrase(keys, short){
+  const nom=[], adv=[];
+  const hasM=keys.includes("m"), hasL=keys.includes("l");
+  const np = short ? "" : "носещата повърхност на ";
+  if(hasM && hasL) nom.push(np+"двата феморални кондила","тибиалното плато");
+  else if(hasM) nom.push(np+"медиалния феморален кондил","кореспондиращия участък от тибиалното плато");
+  else if(hasL) nom.push(np+"латералния феморален кондил","кореспондиращия участък от тибиалното плато");
+  if(keys.includes("tr")) adv.push("по вентралната повърхност на двата феморални кондила");
+  if(keys.includes("rp")) adv.push("ретропателарно");
+  const el = nom.length ? ["в областта на "+nom[0], ...nom.slice(1), ...adv] : adv;
+  return joinAnd(el);
+}
+function cartilage(){
+  const keys=["rp","tr","m","l"]; const groups={};
+  keys.forEach(k=>{ const g=S["cart_"+k]; if(g!=="0") (groups[g]=groups[g]||[]).push(k); });
+  const cl = Object.keys(groups).sort((a,b)=>b-a).map(g=>`${cartLocPhrase(groups[g])} хиалинният хрущял ${CART_GR[g]}`);
+  let def=null;
+  if(S.cart_def){ def = `${S.cart_def_t==="oh"?"остеохондрален":"хондрален"} дефект с размери ${sz(S.cart_def_sz)} по ${DEF_LOC[S.cart_def_loc]}`; }
+  if(!cl.length && !def) return {f:"Хиалинен хрущял – нормално изобразяване.", c:[]};
+  let f = "Хиалинен хрущял – ";
+  if(cl.length) f += cl.join("; ")+".";
+  if(def) f += (cl.length?" "+cap(def):def)+".";
+  const cs=[];
+  const gs = Object.keys(groups).sort((a,b)=>b-a);
+  if(gs.length){
+    let t;
+    if(gs.length===1 && groups[gs[0]].length===1 && groups[gs[0]][0]==="rp") t=`ретропателарна хондропатия ${ROM[gs[0]]} степен`;
+    else t = "хондропатия "+gs.map(g=>`${ROM[g]} степен ${cartLocPhrase(groups[g], true)}`).join(", ");
+    if(SET.scale.trim()) t += ` (${SET.scale.trim()})`;
+    cs.push({t, mrt:true});
+  }
+  if(def) cs.push({t:def, mrt:true});
+  return {f, c:cs};
+}
+
+/* ---------- костен мозък ---------- */
+const BM_LOC = {mfc:"в медиалния феморален кондил", lfc:"в латералния феморален кондил", mtp:"в медиалната половина на тибиалното плато",
+  ltp:"в латералната половина на тибиалното плато", dltp:"дорзолатерално в тибиалното плато", pat:"в пателата"};
+function boneMarrow(){
+  const parts=[], cs=[];
+  const order=["mfc","lfc","mtp","ltp","dltp","pat"];
+  const locs = order.filter(k=>S.bm_loc.includes(k)).map(k=>BM_LOC[k]);
+  if(locs.length){
+    let s = `на коронарните STIR образи (техника, потискаща сигнала на мастната тъкан и чувствителна към наличие на течност) ${S.bm_sub?"субхондрално ":""}${joinAnd(locs)} се виждат зони на повишен сигнален интензитет (СИ)`;
+    if(S.bm_comp) s += ", с лекостепенна деформация на подлежащия кортикален слой по ставната повърхност";
+    parts.push(s);
+    if(S.bm_comp) cs.push({t:`костномозъчен едем, свързан със счупване на костни трабекули, и лекостепенна компресия на кортикалния слой ${joinAnd(locs)}`, mrt:true});
+    else cs.push({t:`${S.bm_sub?"субхондрален ":""}костномозъчен едем ${joinAnd(locs)}`, mrt:true});
+  }
+  if(S.acl==="rn"||S.acl==="rc") parts.push("хомогенно безсигнален се изобразява артифициалният канал");
+  if(S.bm_ost){ const w=S.bm_ost==="e"?"изразени":"начални"; parts.push(`${w} ръбови остеофити по изобразените кости`); cs.push({t:`${w} ръбови остеофити`, mrt:false}); }
+  if(!parts.length) return {f:"Костен мозък – нормално изобразяване.", c:[]};
+  return {f:"Костен мозък – "+parts[0]+(parts.length>1?". "+parts.slice(1).map(cap).join(". "):"")+".", c:cs};
+}
+
+/* ---------- колатерални ---------- */
+function collaterals(){
+  const cs=[]; let fm="", fl="";
+  if(S.mcl==="ed" && S.lcl==="ed"){
+    return {f:"Колатерални връзки – на коронарните образи по хода на двете колатерални връзки и в надлежащите им меки тъкани се вижда лекостепенно усилване на СИ, самите връзки се проследяват хомогенно безсигнални.",
+      c:[{t:"едемни промени по хода на двете колатерални връзки и в надлежащите им меки тъкани", mrt:true}]};
+  }
+  switch(S.mcl){
+    case "ed": fm="на коронарните образи по хода на медиалната колатерална връзка и в надлежащите ѝ меки тъкани се вижда усилване на СИ, самата връзка се проследява хомогенно безсигнална"; cs.push({t:"едемни промени по хода на медиалната колатерална връзка и в надлежащите ѝ меки тъкани", mrt:true}); break;
+    case "part": fm="на коронарните образи медиалната колатерална връзка се изобразява по цялото си протежение неравномерно изтънена, с неравен контур и с високосигнални промени по хода и в надлежащите ѝ меки тъкани"; cs.push({t:"частично скъсване на медиалната колатерална връзка и едемни промени по хода и в надлежащите ѝ меки тъкани", mrt:true}); break;
+    case "spl": fm="на коронарните образи медиалната колатерална връзка се изобразява разслоена, с неравен контур и с високосигнални промени по хода и в надлежащите ѝ меки тъкани"; cs.push({t:"частично скъсване на медиалната колатерална връзка и едемни промени по хода и в надлежащите ѝ меки тъкани", mrt:true}); break;
+    case "hi": fm="на коронарните образи от медиалната колатерална връзка се изобразяват само отделни фибри с неравен контур и с високосигнални промени по хода и в надлежащите ѝ меки тъкани"; cs.push({t:"високостепенно скъсване на медиалната колатерална връзка (изобразяват се само отделни фибри)", mrt:true}); break;
+  }
+  switch(S.lcl){
+    case "ed": fl="по хода на латералната колатерална връзка и в надлежащите ѝ меки тъкани се вижда усилване на СИ, самата връзка се проследява хомогенно безсигнална"; cs.push({t:"едемни промени по хода на латералната колатерална връзка и в надлежащите ѝ меки тъкани", mrt:true}); break;
+    case "part": fl="латералната колатерална връзка се изобразява неравномерно изтънена, с неравен контур и с високосигнални промени по хода и в надлежащите ѝ меки тъкани"; cs.push({t:"частично скъсване на латералната колатерална връзка", mrt:true}); break;
+  }
+  if(!fm && !fl) return {f:"Колатерални връзки – нормално изобразяване.", c:[]};
+  const p=[]; p.push(fm||"нормално изобразяване на медиалната колатерална връзка"); p.push(fl?cap(fl):"Нормално изобразяване на латералната колатерална връзка");
+  return {f:"Колатерални връзки – "+p.join(". ")+".", c:cs};
+}
+
+/* ---------- ретинакулуми / екстензорен ---------- */
+function retinacula(){
+  const p=[], cs=[];
+  if(S.ret_m==="part"){ p.push("на аксиалните образи медиалният ретинакулум се изобразява по цялото си протежение неравномерно изтънен и с неравен контур"); cs.push({t:"частично скъсване на медиалния ретинакулум", mrt:true}); }
+  if(S.ret_l==="part"){ p.push("на аксиалните образи латералният ретинакулум се изобразява неравномерно изтънен и с неравен контур"); cs.push({t:"частично скъсване на латералния ретинакулум", mrt:true}); }
+  if(!p.length) return {f:null, c:[]};
+  return {f:"Ретинакулуми – "+p[0]+(p[1]?". "+cap(p[1]):"")+".", c:cs};
+}
+function extensor(){
+  switch(S.ext){
+    case "deg": return {f:"Екстензорен механизъм – пателарният лигамент се изобразява по цялото си протежение неравномерно задебелен и с неравен контур.", c:[{t:"дегенеративни промени по хода на пателарния лигамент", mrt:true}]};
+    case "apex": return {f:"Екстензорен механизъм – на сагиталните образи в областта на проксималното залавно място пателарният лигамент се изобразява неравномерно задебелен, с неравен контур и интрасубстанциални фокуси на променен сигнален интензитет (СИ).", c:[{t:"синдром на apex patellae (проксимална пателарна тендинопатия)", mrt:true}]};
+    case "osd": return {f:"Екстензорен механизъм – в областта на тибиалното залавно място пателарният лигамент се изобразява неравномерно задебелен, с включено костно ядро.", c:[{t:"прекарано заболяване на Осгуд–Шлатер с включено костно ядро в пателарния лигамент", mrt:true}]};
+  }
+  return {f:"Екстензорен механизъм – нормално изобразяване.", c:[]};
+}
+function others(){
+  const f=[], c=[];
+  const O = S.oth;
+  if(O.includes("plica")){ f.push("Хипертрофирала медиопателарна плика."); c.push({t:"хипертрофирала медиопателарна плика", mrt:true}); }
+  if(O.includes("plica2")){ f.push("Хипертрофирали медиопателарна и инфрапателарна плики."); c.push({t:"хипертрофирали медиопателарна и инфрапателарна плики", mrt:true}); }
+  if(O.includes("hoffa")){ f.push("На аксиалните Т2 образи в областта на мастното тяло на Хофа се виждат множество нискосигнални зони."); c.push({t:"фиброзни промени в областта на мастното тяло на Хофа", mrt:true}); }
+  if(O.includes("syn")){ f.push("Синовит."); c.push({t:"синовит", mrt:false}); }
+  if(O.includes("pop")){ f.push("Възпалителни промени по хода на сухожилието на m. popliteus."); c.push({t:"възпалителни промени по хода на сухожилието на m. popliteus", mrt:true}); }
+  if(O.includes("baker")){ f.push(`Бейкърова киста с размери ${sz(S.bak_sz)}.`); c.push({t:`Бейкърова киста с размери ${sz(S.bak_sz)}`, mrt:false}); }
+  if(O.includes("coll")){ f.push(`На аксиалните Т2 образи в поплитеалната ямка се вижда окръглена високосигнална зона с размери ${sz(S.col_sz)}.`); c.push({t:`течна колекция в поплитеалната ямка с размери ${sz(S.col_sz)}`, mrt:true}); }
+  if(S.wib){ f.push(`Патела тип Wiberg ${S.wib}.`); c.push({t:`патела тип Wiberg ${S.wib}`, mrt:false}); }
+  return {f, c};
+}
+
+/* ============================ СГЛОБЯВАНЕ ============================ */
+const EFF_F = {none:"Не се вижда значим ставен излив.", small:"Малък ставен излив.", eff:"Ставен излив.", big:"Изразен ставен излив."};
+const EFF_C = {small:"малък ставен излив", eff:"ставен излив", big:"изразен ставен излив"};
+
+const CYR = "Ѐ-ӿ";
+const BARE_SI = new RegExp(`(^|[^${CYR}(])СИ(?![${CYR})])`);
+function build(){
+  const men=menisci(), cru=cruciates(), car=cartilage(), bm=boneMarrow(), col=collaterals(), ret=retinacula(), ext=extensor(), oth=others();
+  // --- находка
+  const F = [EFF_F[S.eff], men.f, cru.f, car.f, bm.f, col.f];
+  if(ret.f) F.push(ret.f);
+  F.push(ext.f, ...oth.f);
+  if(S.free_f.trim()) S.free_f.trim().split(/\n+/).forEach(l=>F.push(endDot(l)));
+  // „сигнален интензитет (СИ)“ – пълно само първия път
+  let seen=false;
+  for(let i=0;i<F.length;i++){
+    F[i] = F[i].replace(/сигнален интензитет \(СИ\)/g, m=>{ if(!seen){seen=true; return m;} return "СИ"; });
+    if(!seen && BARE_SI.test(F[i])){ F[i]=F[i].replace(BARE_SI,"$1сигнален интензитет (СИ)"); seen=true; }
+  }
+  // --- заключение
+  // заключението следва реда на находката
+  const frs = [...men.c, ...cru.c, ...car.c, ...bm.c, ...col.c, ...ret.c, ...ext.c, ...oth.c];
+  const E = EFF_C[S.eff];
+  let C;
+  if(S.oa){
+    const inner = [E, ...frs.map(x=>x.t)].filter(Boolean).join(", ");
+    C = [`МРТ белези за ${S.oa} остеоартрит${inner?` (${inner})`:""}.`];
+  } else {
+    C=[]; let used=false;
+    if(E) C.push(cap(E)+".");
+    frs.forEach(fr=>{
+      if(fr.mrt && !used){ C.push("МРТ белези за "+fr.t+"."); used=true; }
+      else C.push(cap(fr.t)+".");
+    });
+    if(!frs.length) C.push(E ? "Нормално изобразяване на останалите интра- и екстраартикуларни структури." : "Нормално изобразяване на интра- и екстраартикуларните структури на колянната става.");
+    else if(S.rest) C.push("Нормално изобразяване на останалите интра- и екстраартикуларни структури.");
+  }
+  if(S.oa && S.rest) C.push("Нормално изобразяване на останалите интра- и екстраартикуларни структури.");
+  if(S.free_c.trim()) C.push(endDot(S.free_c.trim()));
+  return {F, C: C.join(" ")};
+}
+
+/* ============================ ПРЕГЛЕД (HTML) ============================ */
+function renderLetterhead(){
+  const lines = SET.lh.split("\n").map(l=>`<p>${esc(l).replace(/ {2,}/g,m=>"&nbsp;".repeat(m.length))}</p>`).join("");
+  $("lh").innerHTML = (LOGO_B64.length>100?`<img alt="Лого" src="data:image/png;base64,${LOGO_B64}">`:"") + lines;
+}
+function bodyHTML(){
+  const r = build();
+  const side = S.side==="Д"?"дясна":"лява";
+  const pt = [S.name.trim()||"…………………", S.age?`${S.age} г.`:""].filter(Boolean).join(", ");
+  const h = [];
+  const P = (lbl, txt, cls) => h.push(`<p${cls?` class="${cls}"`:""}>${lbl?`<b>${esc(lbl)}</b> `:""}${txt?esc(txt):""}</p>`);
+  P("Пациент:", pt);
+  P("Дата:", fmtDate(S.date));
+  P("Изследване:", `ЯМР на ${side} колянна става`);
+  if(S.clin.trim()) P("Клинични данни:", endDot(S.clin.trim()));
+  P("Техника:", "", "h");
+  SET.tech.split("\n").filter(l=>l.trim()).forEach(l=>P("", l.trim()));
+  if(S.qual==="mot") P("", "Наличие на артефакти от движение, които частично ограничават оценката.");
+  P("Находка:", "", "h");
+  r.F.forEach(l=>P("", l));
+  P("Заключение:", "", "h");
+  P("", r.C);
+  if(S.rec.trim()){ P("Препоръка:", endDot(S.rec.trim()), "h"); }
+  const foot = SET.foot.replace(/\s+$/,"").split("\n");
+  foot.forEach((l,i)=>P("", l.replace(/\s+$/,""), i===0?"gap ft":"ft"));
+  return h.join("");
+}
+let manualEdit = false;
+function refresh(){
+  // видимост на подредове
+  document.querySelectorAll(".row[data-show]").forEach(row=>{
+    const rule = ROWS[row.dataset.id].show; row.hidden = !rule(S);
+  });
+  // предупреждения
+  const w=[];
+  if(!SET.lh.trim() && !SET.logo) w.push("Няма бланка и лого на това устройство – Настройки → „Импорт на настройки“.");
+  if(!S.name.trim()) w.push("Липсва име на пациента.");
+  if(!S.age) w.push("Липсва възраст.");
+  if(!S.clin.trim()) w.push("Липсват клинични данни / клиничен въпрос (задължителен реквизит по Наредба № 9/2018).");
+  if(S.oth.includes("baker") && !(S.bak_sz[0]&&S.bak_sz[1])) w.push("Попълни размерите на Бейкъровата киста.");
+  if(S.oth.includes("coll") && !(S.col_sz[0]&&S.col_sz[1])) w.push("Попълни размерите на колекцията.");
+  if(S.cart_def && !(S.cart_def_sz[0]&&S.cart_def_sz[1])) w.push("Попълни размерите на хондралния дефект.");
+  if(["deg","sus","tear","cx","pm"].includes(S.men_m) && !S.men_m_loc.length) w.push("Избери локализация за медиалния менискус.");
+  if(["deg","sus","tear","cx","pm"].includes(S.men_l) && !S.men_l_loc.length) w.push("Избери локализация за латералния менискус.");
+  $("warns").innerHTML = w.length ? "<ul>"+w.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>" : "";
+  if(!manualEdit) $("body").innerHTML = bodyHTML();
+}
+
+/* ============================ ФОРМА ============================ */
+const ROWS = {};
+function mkChip(label, pressed, onClick){
+  const b=document.createElement("button"); b.type="button"; b.className="chip"; b.textContent=label;
+  b.setAttribute("aria-pressed", pressed?"true":"false"); b.addEventListener("click", onClick); return b;
+}
+function buildForm(){
+  const form=$("form");
+  SPEC.forEach(sec=>{
+    const card=document.createElement("section"); card.className="card";
+    card.innerHTML=`<h2>${esc(sec.title)}</h2>`;
+    sec.rows.forEach(r=>{
+      ROWS[r.id]=r;
+      const row=document.createElement("div"); row.className="row"+(r.sub?" sub":""); row.dataset.id=r.id;
+      if(r.show) row.dataset.show="1";
+      const lab=document.createElement("label"); lab.className="l"; lab.textContent=r.l||""; row.appendChild(lab);
+      const box=document.createElement("div"); row.appendChild(box);
+      if(r.t==="patient"){
+        lab.textContent="Пациент";
+        box.className="inline";
+        box.innerHTML=`<input type="text" id="f_name" placeholder="Име Фамилия" autocomplete="off"><input type="number" id="f_age" placeholder="Възраст" min="0" max="120"><input type="date" id="f_date">`;
+        box.querySelector("#f_name").addEventListener("input",e=>{S.name=e.target.value; refresh();});
+        box.querySelector("#f_age").addEventListener("input",e=>{S.age=e.target.value; refresh();});
+        box.querySelector("#f_date").addEventListener("input",e=>{S.date=e.target.value; refresh();});
+      } else if(r.t==="radio"){
+        box.className="chips";
+        r.o.forEach(([v,l])=>box.appendChild(mkChip(l,false,()=>{S[r.id]=v; syncRow(r.id); refresh();})));
+      } else if(r.t==="multi"){
+        box.className="chips";
+        r.o.forEach(([v,l])=>box.appendChild(mkChip(l,false,()=>{
+          const a=S[r.id]; const i=a.indexOf(v); if(i>=0) a.splice(i,1); else a.push(v); syncRow(r.id); refresh();})));
+      } else if(r.t==="check"){
+        box.className="chips";
+        box.appendChild(mkChip(r.text,false,()=>{S[r.id]=!S[r.id]; syncRow(r.id); refresh();}));
+      } else if(r.t==="text"){
+        const i=document.createElement("input"); i.type="text"; i.placeholder=r.ph||""; if(r.list) i.setAttribute("list",r.list);
+        i.addEventListener("input",()=>{S[r.id]=i.value; refresh();}); box.appendChild(i);
+      } else if(r.t==="area"){
+        const i=document.createElement("textarea"); i.placeholder=r.ph||"";
+        i.addEventListener("input",()=>{S[r.id]=i.value; refresh();}); box.appendChild(i);
+      } else if(r.t==="select"){
+        const s=document.createElement("select"); r.o.forEach(([v,l])=>{const o=document.createElement("option"); o.value=v; o.textContent=l; s.appendChild(o);});
+        s.addEventListener("change",()=>{S[r.id]=s.value; refresh();}); box.appendChild(s);
+      } else if(r.t==="pair"){
+        box.className="pair";
+        box.innerHTML=`<input type="number" class="sz" min="0" placeholder="мм"><span>/</span><input type="number" class="sz" min="0" placeholder="мм"><span class="hint">мм</span>`;
+        const [a,b]=box.querySelectorAll("input");
+        a.addEventListener("input",()=>{S[r.id][0]=a.value; refresh();});
+        b.addEventListener("input",()=>{S[r.id][1]=b.value; refresh();});
+      }
+      card.appendChild(row);
+    });
+    form.appendChild(card);
+  });
+  // пресети
+  const pr=$("presets");
+  PRESETS.forEach(p=>{
+    const b=document.createElement("button"); b.className="btn"; b.type="button"; b.textContent=p.n;
+    b.title="Попълва типичните находки – след това коригирай";
+    b.addEventListener("click",()=>applyPreset(p.p)); pr.appendChild(b);
+  });
+}
+function syncRow(id){
+  const r=ROWS[id]; const row=document.querySelector(`.row[data-id="${id}"]`); if(!row) return;
+  if(r.t==="radio"){ row.querySelectorAll(".chip").forEach((c,i)=>c.setAttribute("aria-pressed", r.o[i][0]===S[id]?"true":"false")); }
+  else if(r.t==="multi"){ row.querySelectorAll(".chip").forEach((c,i)=>c.setAttribute("aria-pressed", S[id].includes(r.o[i][0])?"true":"false")); }
+  else if(r.t==="check"){ row.querySelector(".chip").setAttribute("aria-pressed", S[id]?"true":"false"); }
+  else if(r.t==="text"){ row.querySelector("input").value=S[id]; }
+  else if(r.t==="area"){ row.querySelector("textarea").value=S[id]; }
+  else if(r.t==="select"){ row.querySelector("select").value=S[id]; }
+  else if(r.t==="pair"){ const [a,b]=row.querySelectorAll("input"); a.value=S[id][0]; b.value=S[id][1]; }
+  else if(r.t==="patient"){ $("f_name").value=S.name; $("f_age").value=S.age; $("f_date").value=S.date; }
+}
+function syncAll(){ Object.keys(ROWS).forEach(syncRow); }
+function applyPreset(p){
+  const keep = {name:S.name, age:S.age, date:S.date, side:S.side, clin:S.clin, qual:S.qual, rec:S.rec};
+  S = Object.assign(clone(D), keep, clone(p));
+  manualEdit=false; $("edited").classList.remove("on");
+  syncAll(); refresh(); toast("Пресет: попълнено – коригирай при нужда");
+}
+function newPatient(){
+  S = clone(D); S.date=todayStr(); manualEdit=false; $("edited").classList.remove("on");
+  syncAll(); refresh();
+  // на сензорен екран не фокусираме полето – иначе телефонът увеличава страницата и отваря клавиатурата
+  if(window.matchMedia && matchMedia("(pointer:coarse)").matches) window.scrollTo({top:0}); else $("f_name").focus();
+}
+
+/* ============================ КОПИРАНЕ ============================ */
+function toast(msg,ms){ const t=$("toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),ms||1800); }
+async function copyBody(){
+  const el=$("body");
+  const html = `<div style="font-family:Arial;font-size:10pt">${el.innerHTML}</div>`;
+  const text = [...el.children].map(p=>p.innerText).join("\n");
+  try{
+    if(navigator.clipboard && window.ClipboardItem){
+      await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([html],{type:"text/html"}),"text/plain":new Blob([text],{type:"text/plain"})})]);
+      toast("Копирано"); return;
+    }
+  }catch(e){}
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); toast("Копирано (само текст)"); return; } }catch(e){}
+  try{
+    const sel=window.getSelection(); const rng=document.createRange(); rng.selectNodeContents(el); sel.removeAllRanges(); sel.addRange(rng);
+    document.execCommand("copy"); sel.removeAllRanges(); toast("Копирано");
+  }catch(e){ toast("Копирането не успя – маркирай текста и копирай ръчно"); }
+}
+
+/* ============================ DOCX (без външни библиотеки) ============================ */
+const xmlEsc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function runXml(text, bold, opt={}){
+  const rpr = `<w:rPr>${opt.font?`<w:rFonts w:ascii="${opt.font}" w:hAnsi="${opt.font}" w:cs="${opt.font}"/>`:""}${bold?"<w:b/>":""}${opt.sz?`<w:sz w:val="${opt.sz}"/><w:szCs w:val="${opt.sz}"/>`:""}</w:rPr>`;
+  // табулациите стават истински Word табулации (<w:tab/>)
+  const inner = String(text).split("\t").map(s=>s?`<w:t xml:space="preserve">${xmlEsc(s)}</w:t>`:"").join("<w:tab/>");
+  return `<w:r>${rpr}${inner}</w:r>`;
+}
+function paraXml(runs, opt={}){
+  const ppr = `<w:pPr><w:spacing w:before="${opt.before||0}" w:after="${opt.after||0}" w:line="264" w:lineRule="auto"/>${opt.jc?`<w:jc w:val="${opt.jc}"/>`:""}</w:pPr>`;
+  return `<w:p>${ppr}${runs}</w:p>`;
+}
+function logoCy(){ const w=+SET.logoW||280, h=+SET.logoH||130; return Math.round(2470150*h/w); }
+function bodyToDocxXml(){
+  const out=[];
+  // лого
+  if(LOGO_B64.length>100){
+    out.push(`<w:p><w:pPr><w:spacing w:after="0"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="2470150" cy="${logoCy()}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="1" name="Logo"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="1" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="2470150" cy="${logoCy()}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`);
+  }
+  SET.lh.split("\n").forEach(l=>out.push(paraXml(runXml(l,true,{font:"Times New Roman",sz:22}))));
+  out.push(paraXml(""));
+  // текст от прегледа (включително ръчните корекции)
+  [...$("body").children].forEach(p=>{
+    let runs="";
+    p.childNodes.forEach(n=>{
+      if(n.nodeType===3) runs+=runXml(n.textContent.replace(/ /g," "),false);
+      else if(n.nodeName==="B"||n.nodeName==="STRONG") runs+=runXml(n.textContent,true);
+      else if(n.nodeName==="BR") runs+="<w:r><w:br/></w:r>";
+      else runs+=runXml(n.textContent||"",false);
+    });
+    const cl=p.classList, isH=cl.contains("h"), isGap=cl.contains("gap"), isFt=cl.contains("ft");
+    out.push(paraXml(runs,{before: isH?160 : isGap?360:0, after:20, jc: (isH||isGap||isFt)?"left":"both"}));
+  });
+  return out.join("");
+}
+function docxFiles(){
+  const enc=new TextEncoder();
+  const ct=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`;
+  const rels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const drels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${LOGO_B64.length>100?`<Relationship Id="rIdLogo" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.png"/>`:""}</Relationships>`;
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:sz w:val="20"/><w:szCs w:val="20"/><w:lang w:val="bg-BG"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`;
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${bodyToDocxXml()}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="630" w:right="926" w:bottom="1134" w:left="1020" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const files=[
+    {name:"[Content_Types].xml", data:enc.encode(ct)},
+    {name:"_rels/.rels", data:enc.encode(rels)},
+    {name:"word/_rels/document.xml.rels", data:enc.encode(drels)},
+    {name:"word/styles.xml", data:enc.encode(styles)},
+    {name:"word/document.xml", data:enc.encode(doc)},
+  ];
+  if(LOGO_B64.length>100){ const bin=atob(LOGO_B64); const u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); files.push({name:"word/media/logo.png", data:u}); }
+  return files;
+}
+const CRC_T = (()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(u){ let c=0xFFFFFFFF; for(let i=0;i<u.length;i++) c = CRC_T[(c^u[i])&0xFF]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zipStore(files){
+  const enc=new TextEncoder(); const parts=[], central=[]; let off=0;
+  files.forEach(f=>{
+    const nm=enc.encode(f.name), crc=crc32(f.data), n=f.data.length;
+    const lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0x0800,true); lh.setUint16(8,0,true);
+    lh.setUint16(10,0,true); lh.setUint16(12,0x21,true); lh.setUint32(14,crc,true); lh.setUint32(18,n,true); lh.setUint32(22,n,true);
+    lh.setUint16(26,nm.length,true); lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer), nm, f.data);
+    const ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true); ch.setUint16(4,20,true); ch.setUint16(6,20,true); ch.setUint16(8,0x0800,true); ch.setUint16(10,0,true);
+    ch.setUint16(12,0,true); ch.setUint16(14,0x21,true); ch.setUint32(16,crc,true); ch.setUint32(20,n,true); ch.setUint32(24,n,true);
+    ch.setUint16(28,nm.length,true); ch.setUint32(42,off,true);
+    central.push(new Uint8Array(ch.buffer), nm);
+    off += 30+nm.length+n;
+  });
+  const cd = central.reduce((s,a)=>s+a.length,0);
+  const end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true); end.setUint16(8,files.length,true); end.setUint16(10,files.length,true); end.setUint32(12,cd,true); end.setUint32(16,off,true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+function fileName(){
+  const nm=(S.name.trim()||"Пациент").replace(/[\\/:*?"<>|]+/g,"").replace(/\s+/g," ");
+  return `${nm} ${fmtDate(S.date)} коляно ${S.side==="Д"?"дясно":"ляво"}.docx`;
+}
+let DL = null;
+(async()=>{ try{ DL = window.claude && window.claude.use ? await window.claude.use("downloads") : null; }catch(e){ DL=null; } })();
+async function saveDocx(){
+  let blob, name;
+  try{ blob = zipStore(docxFiles()); name = fileName(); }
+  catch(e){ showErr("Документът не можа да се създаде", "Грешка в генератора при създаване на .docx. Изпрати ми техническия ред отдолу.", e, null); return; }
+  if(DESK && DESK.fs && archRoot()){
+    const r = await saveToArchive(blob, name);
+    if(r!=="fallback") return;
+  }
+  if(DL){
+    try{ await DL.save({filename:name, data:blob}); toast("Готово: "+name); }
+    catch(e){ const c=e&&e.code; if(c==="declined") return; toast(c==="rate_limited" ? "Изчакай малко и опитай пак" : "Записът не е възможен тук – използвай „Копирай“"); }
+    return;
+  }
+  if(!DL && DIR && window.showDirectoryPicker && !dlMode()){
+    const r = await saveToDir(blob, name);
+    if(r!=="fallback") return;
+  }
+  if(!window.showSaveFilePicker && canShareFiles){ return shareDocx(); }   // iPhone: менюто „Сподели“ (Files, WhatsApp…)
+  if(window.showSaveFilePicker && !dlMode()){
+    let h=null, done=false, wd=null; const st={v:"избор на файл"};
+    /* Пазач: ако прозорецът за запис се затвори, а Chrome не завърши за 6 s – казваме го на екрана */
+    const arm=()=>{ if(done) return; clearTimeout(wd); wd=setTimeout(()=>{ if(!done) saveFailed({name:"Timeout", message:"Chrome не завърши записа – спря на етап: "+st.v}, h, blob, name); },6000); };
+    const ev=["focus","pointerdown","keydown"]; ev.forEach(t=>window.addEventListener(t, arm));
+    try{
+      toast("Избери папка в прозореца за запис…", 4000);
+      h = await window.showSaveFilePicker({id:"mriKnee", suggestedName:name, types:[{description:"Word документ", accept:{"application/vnd.openxmlformats-officedocument.wordprocessingml.document":[".docx"]}}]});
+      st.v="създаване на файла"; arm();
+      await writeHandle(h, blob, st); done=true;
+      if($("saveErr").open && saveErrCtx && saveErrCtx.blob===blob){ $("saveErr").close(); saveErrCtx=null; }
+      toast("Записано: "+h.name); return;
+    }catch(e){ done=true; if(e && e.name==="AbortError") return; saveFailed(e, h, blob, name); return; }
+    finally{ done=true; clearTimeout(wd); ev.forEach(t=>window.removeEventListener(t, arm)); }
+  }
+  downloadBlob(blob, name);
+}
+const DLMODE_KEY="mriKneeSaveViaDownload";
+function dlMode(){ try{ return localStorage.getItem(DLMODE_KEY)==="1"; }catch(e){ return false; } }
+function setDlMode(on){ try{ on?localStorage.setItem(DLMODE_KEY,"1"):localStorage.removeItem(DLMODE_KEY); }catch(e){} }
+/* Запис в избрания файл; при грешка изчиства временния файл (.crswap) */
+async function writeHandle(h, blob, st){
+  st=st||{}; let w=null;
+  try{ st.v="отваряне за запис"; w = await h.createWritable(); st.v="запис на данните"; await w.write(blob); st.v="затваряне на файла"; await w.close(); st.v="готово"; }
+  catch(e){ if(w){ try{ await w.abort(); }catch(_){} } throw e; }
+}
+function downloadBlob(blob, name){
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1000); toast(dlMode()?"Изтеглено (виж къде го записа Chrome): "+name:"Изтеглено в „Изтегляния“: "+name, 3500);
+}
+/* Неуспешен запис – никога тихо в „Изтегляния“; казва причината и дава избор */
+let saveErrCtx=null;
+function saveFailed(e, h, blob, name){
+  saveErrCtx={h, blob, name};
+  const n=(e&&e.name)||"Error", m=(e&&e.message)||"";
+  let why;
+  if(n==="Timeout") why="Прозорецът за запис се затвори, но Chrome на този компютър не създаде файла. Това не е грешка в отчета – вероятно разширение в Chrome пречи (провери в режим „инкогнито“). Засега натисни <b>„Изтегли“</b>.";
+  else if(/already active/i.test(m)) why="Вече има отворен прозорец „Запиши като“ – вероятно е скрит зад Chrome или на друг екран. Натисни <b>Alt+Tab</b>, намери го и го затвори, после натисни „Опитай пак“.";
+  else if(n==="NotAllowedError"||n==="SecurityError") why="Браузърът не позволи прозореца за запис. Натисни „Опитай пак“.";
+  else why="Най-честата причина: файлът <b>"+escHtml(h?h.name:name)+"</b> е отворен в Word (при повторен запис със същото име). Затвори го в Word и натисни „Опитай пак“.";
+  showErr("Файлът НЕ е записан", why, e, true);
+}
+function showErr(title, html, e, withActions){
+  $("saveErrTitle").textContent=title;
+  $("saveErrMsg").innerHTML=html;
+  $("saveErrTech").textContent=((e&&e.name)||"Error")+": "+((e&&e.message)||String(e||""))+(e&&e.stack?"\n"+String(e.stack).split("\n").slice(1,3).join("\n"):"");
+  $("saveErrTech").style.whiteSpace="pre-wrap";
+  $("saveErrRetry").style.display=$("saveErrDl").style.display=withActions?"":"none";
+  $("saveErrAlwaysRow").style.display=(e&&e.name==="Timeout")?"":"none";
+  if(e && typeof e==="object" && !e.__diag){ try{ e.__diag=1; $("saveErrTech").textContent+="\nпикер: "+(String(window.showSaveFilePicker).includes("[native code]")?"оригинален":"ПОДМЕНЕН от разширение"); }catch(_){ } }
+  if(!$("saveErr").open) $("saveErr").showModal();
+}
+
+function escHtml(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+$("saveErrRetry").addEventListener("click", async()=>{
+  const c=saveErrCtx; if(!c) return;
+  if(!c.h){ $("saveErr").close(); return saveDocx(); }   // нов опит – включително записа в архива
+  try{ await writeHandle(c.h, c.blob); $("saveErr").close(); saveErrCtx=null; toast("Записано: "+c.h.name); }
+  catch(e){ saveFailed(e, c.h, c.blob, c.name); }
+});
+$("saveErrDl").addEventListener("click", ()=>{ const c=saveErrCtx; if($("saveErrAlways").checked) setDlMode(true); $("saveErr").close(); saveErrCtx=null; if(c) downloadBlob(c.blob, c.name); });
+$("saveErrClose").addEventListener("click", ()=>{ $("saveErr").close(); saveErrCtx=null; });
+
+/* ============================ ПРИЛОЖЕНИЕ (Claude desktop) ============================
+   Инсталирано като приложение, генераторът записва .docx направо в архива:
+   <архивна папка>\ММ-ГГГГ\<име на файла>, без прозорец за избор. Иначе всичко е както досега. */
+let DESK = null;
+const ARCH_KEY = "mriKneeArchiveRoot", ARCH_DEFAULT = "P:\\Artoscan";
+function archRoot(){ try{ const v=localStorage.getItem(ARCH_KEY); return (v===null? ARCH_DEFAULT : v).trim(); }catch(e){ return ARCH_DEFAULT; } }
+function setArchRoot(v){ try{ localStorage.setItem(ARCH_KEY, String(v).trim()); }catch(e){} }
+function monthDir(){ const [y,m]=String(S.date||todayStr()).split("-"); return archRoot().replace(/[\\\/]+$/,"")+"\\"+m+"-"+y; }
+let replaceArm = {path:"", t:0};
+async function saveToArchive(blob, name){
+  const dir = monthDir(), path = dir+"\\"+name;
+  try{
+    if(!(await DESK.fs.exists(dir))) await DESK.fs.mkdir(dir, {recursive:true});
+    if(await DESK.fs.exists(path)){
+      if(!(replaceArm.path===path && Date.now()-replaceArm.t<8000)){
+        replaceArm = {path, t:Date.now()};
+        toast("Вече има такъв файл в "+dir+". Натисни „Запази“ пак до 8 сек., за да го замениш.", 6000);
+        return "asked";
+      }
+    }
+    replaceArm = {path:"", t:0};
+    await DESK.fs.writeFile(path, new Uint8Array(await blob.arrayBuffer()));
+    showSaved(path); toast("Записано в "+dir);
+    return "saved";
+  }catch(e){
+    let perm = "granted";
+    try{ perm = await DESK.permissions.state("full-access"); }catch(_){}
+    if(perm!=="granted"){                       // без разрешение за файлове – обичайният начин
+      toast("Приложението няма разрешение за папки – файлът се записва по обичайния начин.", 4500);
+      return "fallback";
+    }
+    saveErrCtx = {h:null, blob, name};
+    const msg=(e&&e.message)||"";
+    const why = /EBUSY|EPERM|EACCES/.test(msg)
+      ? "Файлът <b>"+escHtml(name)+"</b> вероятно е отворен в Word. Затвори го и натисни „Опитай пак“."
+      : (/ENOENT/.test(msg) ? "Архивната папка <b>"+escHtml(archRoot())+"</b> не е достъпна. Провери дали pCloud Drive (P:) е пуснат или смени папката в Настройки."
+      : "Записът в <b>"+escHtml(dir)+"</b> не успя.");
+    showErr("Файлът НЕ е записан в архива", why, e, true);
+    return "error";
+  }
+}
+let lastSaved = "";
+function showSaved(path, canOpen){
+  lastSaved = path;
+  const i = path.lastIndexOf("\\");
+  $("savedPath").innerHTML = "<b>Записано</b> в "+escHtml(path.slice(0,i+1))+" <b>"+escHtml(path.slice(i+1))+"</b>";
+  $("btnOpenDoc").hidden = $("btnShowDir").hidden = (canOpen===false) || !(DESK && DESK.shell);
+  $("savedLine").hidden = false;
+}
+$("btnOpenDoc").addEventListener("click", ()=>{ if(lastSaved && DESK && DESK.shell) DESK.shell.openPath(lastSaved).catch(e=>toast("Не се отвори: "+e.message, 4000)); });
+$("btnShowDir").addEventListener("click", ()=>{ if(lastSaved && DESK && DESK.shell) DESK.shell.showItemInFolder(lastSaved).catch(e=>toast("Не се отвори: "+e.message, 4000)); });
+function drawAppIcon(){
+  const c=document.createElement("canvas"); c.width=c.height=256; const g=c.getContext("2d");
+  g.fillStyle="#0d6b84"; g.beginPath(); g.roundRect ? g.roundRect(8,8,240,240,52) : g.rect(8,8,240,240); g.fill();
+  g.strokeStyle="rgba(255,255,255,.28)"; g.lineWidth=10; g.lineCap="round";          // бедро и подбедрица – стилизирано коляно
+  g.beginPath(); g.moveTo(98,40); g.quadraticCurveTo(118,92,112,118); g.moveTo(112,150); g.quadraticCurveTo(110,180,122,216); g.stroke();
+  g.fillStyle="#ffffff"; g.textAlign="center"; g.textBaseline="middle";
+  g.font="bold 84px 'Segoe UI', Arial, sans-serif"; g.fillText("ЯМР",128,132);
+  return c.toDataURL("image/png");
+}
+(async()=>{
+  try{ DESK = window.claude && window.claude.use ? await window.claude.use("desktop") : null; }catch(e){ DESK=null; }
+  if(!DESK) return;
+  if(DESK.app && DESK.app.dock){ DESK.app.dock.setIcon(drawAppIcon()).catch(()=>{}); }
+  if(DESK.fs){ document.documentElement.classList.add("in-app"); return; }
+  let st="unavailable"; try{ st = await DESK.install.state(); }catch(e){}
+  if(st==="available"){
+    const b=$("btnInstall"); b.hidden=false;
+    b.addEventListener("click", async()=>{
+      try{
+        const r = await DESK.install.request();
+        if(r==="installed"){ b.hidden=true; toast("Приложението „ЯМР коляно“ се инсталира – отвори го от менюто „Старт“.", 5000); }
+        else if(r==="failed"||r==="unavailable") toast("Инсталирането не е достъпно тук – отвори генератора в Claude desktop app.", 5000);
+      }catch(e){ toast("Инсталирането не успя: "+e.message, 5000); }
+    });
+  }
+})();
+
+
+/* ============================ ЛОГО И ФАЙЛ С НАСТРОЙКИ ============================
+   Бланката, логото и подписите не са в кода (той е публичен) – пазят се на устройството
+   и се пренасят с файл „ЯМР коляно – настройки.json“.                                          */
+function showLogoPrev(){ const im=$("setLogoPrev"); if(SET.logo){ im.src="data:image/png;base64,"+SET.logo; im.hidden=false; } else { im.removeAttribute("src"); im.hidden=true; } }
+function applyLogo(){ LOGO_B64 = SET.logo || ""; renderLetterhead(); refresh(); }
+$("setLogoPick").addEventListener("click", ()=>$("setLogoFile").click());
+$("setLogoFile").addEventListener("change", e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return;
+  const img=new Image(), url=URL.createObjectURL(f);
+  img.onload=()=>{ const k=Math.min(1, 600/img.naturalWidth); const c=document.createElement("canvas");
+    c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+    SET.logo=c.toDataURL("image/png").split(",")[1]; SET.logoW=c.width; SET.logoH=c.height;
+    saveSettings(); showLogoPrev(); applyLogo(); toast("Логото е сменено"); };
+  img.onerror=()=>{ URL.revokeObjectURL(url); toast("Снимката не може да се прочете", 3500); };
+  img.src=url;
+});
+$("setLogoDel").addEventListener("click", ()=>{ SET.logo=""; SET.logoW=0; SET.logoH=0; saveSettings(); showLogoPrev(); applyLogo(); });
+$("setImport").addEventListener("click", ()=>$("setImportFile").click());
+$("setImportFile").addEventListener("change", async e=>{
+  const f=e.target.files&&e.target.files[0]; e.target.value=""; if(!f) return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!d || d.app!=="yamr-koliano") throw new Error("това не е файл с настройки на генератора");
+    ["lh","tech","foot","scale"].forEach(k=>{ if(typeof d[k]==="string") SET[k]=d[k]; });
+    if(typeof d.logo==="string"){ SET.logo=d.logo; SET.logoW=+d.logoW||0; SET.logoH=+d.logoH||0; }
+    const ok=saveSettings(); $("setLh").value=SET.lh; $("setTech").value=SET.tech; $("setFoot").value=SET.foot; $("setScale").value=SET.scale;
+    showLogoPrev(); applyLogo(); toast(ok? "Настройките са внесени" : "Внесени са, но браузърът не позволява да се запазят", 4000);
+  }catch(err){ toast("Файлът не става: "+err.message, 5000); }
+});
+$("setExport").addEventListener("click", async ()=>{
+  const d={app:"yamr-koliano", kind:"settings", version:1, lh:SET.lh, tech:SET.tech, foot:SET.foot, scale:SET.scale, logo:SET.logo||"", logoW:SET.logoW||0, logoH:SET.logoH||0};
+  const blob=new Blob([JSON.stringify(d,null,1)],{type:"application/json"}), name="ЯМР коляно – настройки.json";
+  if(DL){ try{ await DL.save({filename:name, data:blob}); }catch(e){} return; }
+  if(window.showSaveFilePicker){ try{ const h=await window.showSaveFilePicker({suggestedName:name, types:[{description:"Настройки", accept:{"application/json":[".json"]}}]}); await writeHandle(h, blob); toast("Записано: "+h.name); }catch(e){ if(!(e&&e.name==="AbortError")) toast("Не се записа: "+e.message, 4000); } return; }
+  if(canShareFiles){ try{ await navigator.share({files:[new File([blob], name, {type:"application/json"})]}); }catch(e){} return; }
+  downloadBlob(blob, name);
+});
+
+/* ============================ АРХИВНА ПАПКА В БРАУЗЪРА (Edge/Chrome) ============================
+   Папката (P:\Artoscan) се избира веднъж; пази се в браузъра. Отчетът отива в ММ-ГГГГ\<име>.    */
+const IDB={ open(){ return new Promise((res,rej)=>{ const r=indexedDB.open("yamr-koliano",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); },
+  async get(k){ const db=await this.open(); return new Promise((res,rej)=>{ const q=db.transaction("kv").objectStore("kv").get(k); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); },
+  async set(k,v){ const db=await this.open(); return new Promise((res,rej)=>{ const t=db.transaction("kv","readwrite"); v===undefined? t.objectStore("kv").delete(k) : t.objectStore("kv").put(v,k); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); } };
+let DIR=null;
+(async()=>{ try{ if(window.indexedDB) DIR = (await IDB.get("archiveDir")) || null; }catch(e){ DIR=null; } })();
+function showDirName(){ $("setDirName").textContent = DIR ? "избрана: "+DIR.name : "не е избрана"; }
+$("setDirPick").addEventListener("click", async ()=>{
+  try{ const h=await window.showDirectoryPicker({id:"yamrArchive", mode:"readwrite"}); DIR=h; await IDB.set("archiveDir", h); showDirName(); toast("Архивна папка: "+h.name); }
+  catch(e){ if(!(e&&e.name==="AbortError")) toast("Папката не е избрана: "+e.message, 4000); }
+});
+$("setDirClear").addEventListener("click", async ()=>{ DIR=null; try{ await IDB.set("archiveDir", undefined); }catch(e){} showDirName(); });
+async function saveToDir(blob, name){
+  let perm="denied";
+  try{ perm = await DIR.queryPermission({mode:"readwrite"}); if(perm!=="granted") perm = await DIR.requestPermission({mode:"readwrite"}); }catch(e){}
+  if(perm!=="granted"){ toast("Няма разрешение за архивната папка – избери къде да запишеш.", 4000); return "fallback"; }
+  const [y,mo]=String(S.date||todayStr()).split("-"), subName=mo+"-"+y, shown=DIR.name+"\\"+subName+"\\";
+  try{
+    const sub = await DIR.getDirectoryHandle(subName, {create:true});
+    let exists=false; try{ await sub.getFileHandle(name); exists=true; }catch(e){}
+    if(exists && !(replaceArm.path===shown+name && Date.now()-replaceArm.t<8000)){
+      replaceArm={path:shown+name, t:Date.now()};
+      toast("Вече има такъв файл в "+shown+". Натисни „Запази“ пак до 8 сек., за да го замениш.", 6000); return "asked";
+    }
+    replaceArm={path:"", t:0};
+    const fh = await sub.getFileHandle(name, {create:true});
+    await writeHandle(fh, blob);
+    showSaved(shown+name, false); toast("Записано в "+shown); return "saved";
+  }catch(e){
+    saveErrCtx={h:null, blob, name};
+    showErr("Файлът НЕ е записан в архива", "Записът в <b>"+escHtml(shown)+"</b> не успя. Ако файлът е отворен в Word, затвори го и натисни „Опитай пак“.", e, true);
+    return "error";
+  }
+}
+
+/* ============================ ПРИЛОЖЕНИЕ (PWA): инсталиране и обновяване ============================ */
+let PWA_PROMPT=null;
+window.addEventListener("beforeinstallprompt", e=>{ e.preventDefault(); PWA_PROMPT=e; if(!(DESK && DESK.install)){ const b=$("btnInstall"); b.hidden=false; } });
+$("btnInstall").addEventListener("click", async ()=>{
+  if(!PWA_PROMPT) return;
+  try{ PWA_PROMPT.prompt(); const r=await PWA_PROMPT.userChoice; if(r && r.outcome==="accepted") $("btnInstall").hidden=true; }catch(e){}
+  PWA_PROMPT=null;
+});
+window.addEventListener("appinstalled", ()=>{ $("btnInstall").hidden=true; toast("Генераторът е инсталиран като приложение", 4000); });
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost") && !/claude|anthropic/.test(location.hostname)){
+  let reloading=false;
+  navigator.serviceWorker.addEventListener("controllerchange", ()=>{ if(reloading) return; reloading=true; location.reload(); });
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    const offer=()=>{ if(reg.waiting && navigator.serviceWorker.controller){ $("updBar").hidden=false; $("btnUpd").onclick=()=>{ $("btnUpd").disabled=true; reg.waiting.postMessage("SKIP_WAITING"); }; } };
+    offer();
+    reg.addEventListener("updatefound", ()=>{ const w=reg.installing; if(w) w.addEventListener("statechange", ()=>{ if(w.state==="installed") offer(); }); });
+    document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") reg.update().catch(()=>{}); });
+    setInterval(()=>reg.update().catch(()=>{}), 60*60*1000);
+  }).catch(()=>{});
+}
+
+/* ============================ СПОДЕЛЯНЕ (iPhone → WhatsApp, Mail, Files) ============================ */
+const DOCX_MIME="application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+const canShareFiles = (()=>{ try{ return !!(navigator.canShare && navigator.canShare({files:[new File(["x"],"t.docx",{type:DOCX_MIME})]})); }catch(e){ return false; } })();
+if(canShareFiles) document.documentElement.classList.add("can-share");
+async function shareDocx(){
+  if(DL || !canShareFiles){ return saveDocx(); }
+  let file;
+  try{ file = new File([zipStore(docxFiles())], fileName(), {type:DOCX_MIME}); }
+  catch(e){ showErr("Документът не можа да се създаде", "Грешка в генератора при създаване на .docx. Изпрати ми техническия ред отдолу.", e, null); return; }
+  try{ await navigator.share({files:[file]}); }
+  catch(e){
+    if(e && e.name==="AbortError") return;
+    /* Споделянето изразходва кликването – прозорец за запис може да се отвори само с ново кликване */
+    saveErrCtx={h:null, blob:file, name:file.name};
+    showErr("Споделянето не сработи", "Windows не успя да сподели файла. Натисни <b>„Опитай пак“</b>, за да го запишеш в папка, или <b>„Изтегли“</b>.", e, true);
+  }
+}
+
+/* ============================ НАСТРОЙКИ – ДИАЛОГ ============================ */
+function openSettings(){ $("setLh").value=SET.lh; $("setTech").value=SET.tech; $("setFoot").value=SET.foot; $("setScale").value=SET.scale; $("setDlMode").checked=dlMode();
+  $("setArchRow").hidden = !(DESK && DESK.fs); $("setArch").value = archRoot();
+  $("setDirRow").hidden = !!(DESK && DESK.fs) || !window.showDirectoryPicker || !!DL; showDirName();
+  showLogoPrev(); $("dlg").showModal(); }
+$("setCancel").addEventListener("click",()=>$("dlg").close());
+$("setReset").addEventListener("click",()=>{ /* логото и архивната папка остават */ $("setLh").value=SET_DEFAULT.lh; $("setTech").value=SET_DEFAULT.tech; $("setFoot").value=SET_DEFAULT.foot; $("setScale").value=SET_DEFAULT.scale; });
+$("setSave").addEventListener("click",()=>{ setDlMode($("setDlMode").checked); if(DESK && DESK.fs) setArchRoot($("setArch").value);
+  SET=Object.assign({}, SET, {lh:$("setLh").value, tech:$("setTech").value, foot:$("setFoot").value, scale:$("setScale").value});
+  const ok = saveSettings(); renderLetterhead(); refresh(); $("dlg").close();
+  toast(ok ? "Настройките са запазени" : "Внимание: браузърът не позволява запис – важат само до затваряне");
+});
+// Tab в полетата за бланка и подписи вмъква табулация (за подравняване), вместо да мести фокуса
+["setFoot","setLh"].forEach(id=>$(id).addEventListener("keydown",e=>{
+  if(e.key==="Tab" && !e.ctrlKey && !e.altKey && !e.metaKey){
+    e.preventDefault(); const t=e.target, s=t.selectionStart, en=t.selectionEnd;
+    t.value = t.value.slice(0,s)+"\t"+t.value.slice(en); t.selectionStart=t.selectionEnd=s+1;
+  }
+}));
+
+/* ============================ СТАРТ ============================ */
+try{ document.execCommand("defaultParagraphSeparator", false, "p"); }catch(e){}
+buildForm(); syncAll(); renderLetterhead(); refresh();
+$("btnNew").addEventListener("click", newPatient);
+$("btnSettings").addEventListener("click", openSettings);
+$("btnCopy").addEventListener("click", copyBody);
+$("btnDocx").addEventListener("click", saveDocx);
+$("btnShare").addEventListener("click", shareDocx);
+$("mCopy").addEventListener("click", copyBody);
+$("mShare").addEventListener("click", shareDocx);
+(function(){
+  const j=$("mJump"); let onText=false;
+  const upd=()=>{ const r=document.querySelector(".right").getBoundingClientRect(); onText = r.top < window.innerHeight*0.5; j.textContent = onText ? "Форма ↑" : "Текст ↓"; };
+  j.addEventListener("click",()=>{ if(onText) window.scrollTo({top:0,behavior:"smooth"}); else document.querySelector(".right").scrollIntoView({behavior:"smooth",block:"start"}); });
+  window.addEventListener("scroll",upd,{passive:true}); upd();
+})();
+$("body").addEventListener("input",()=>{ manualEdit=true; $("edited").classList.add("on"); });
+$("btnRegen").addEventListener("click",()=>{
+  const b=$("btnRegen");
+  if(!b.dataset.arm){ b.dataset.arm="1"; b.textContent="Натисни пак – корекциите ще се изтрият"; setTimeout(()=>{ delete b.dataset.arm; b.textContent="Генерирай отново"; },4000); return; }
+  delete b.dataset.arm; b.textContent="Генерирай отново";
+  manualEdit=false; $("edited").classList.remove("on"); refresh();
+});
+
+/* ============================ РАЗДЕЛИТЕЛ ЛЯВО/ДЯСНО ============================ */
+(function(){
+  const KEY="mriKneeSplit", main=document.querySelector("main"), sp=$("splitter");
+  const apply = p => { p=Math.max(25,Math.min(75,p)); main.style.setProperty("--lp",p+"fr"); main.style.setProperty("--rp",(100-p)+"fr"); sp.setAttribute("aria-valuenow",Math.round(p)); return p; };
+  const save = () => { try{ localStorage.setItem(KEY,String(Math.round(splitP*10)/10)); }catch(e){} };
+  let splitP=50;
+  try{ const v=parseFloat(localStorage.getItem(KEY)); if(v>=25 && v<=75) splitP=v; }catch(e){}
+  splitP=apply(splitP);
+  sp.addEventListener("pointerdown",e=>{ if(e.button!==0) return; e.preventDefault(); sp.setPointerCapture(e.pointerId); sp.classList.add("drag"); document.body.classList.add("resizing"); });
+  sp.addEventListener("pointermove",e=>{
+    if(!sp.hasPointerCapture(e.pointerId)) return;
+    const r=main.getBoundingClientRect(), cs=getComputedStyle(main);
+    const W=main.offsetWidth, x=(e.clientX-r.left)/r.width*W;   // в локални px – вярно при всеки мащаб
+    const pl=parseFloat(cs.paddingLeft), pr=parseFloat(cs.paddingRight), g=parseFloat(cs.columnGap)||0;
+    const inner=W-pl-pr-sp.offsetWidth-2*g;
+    splitP=apply((x-pl-g-sp.offsetWidth/2)/inner*100);
+  });
+  const end=e=>{ if(sp.hasPointerCapture(e.pointerId)) sp.releasePointerCapture(e.pointerId); sp.classList.remove("drag"); document.body.classList.remove("resizing"); save(); };
+  sp.addEventListener("pointerup",end); sp.addEventListener("pointercancel",end);
+  sp.addEventListener("dblclick",()=>{ splitP=apply(50); save(); });
+  sp.addEventListener("keydown",e=>{
+    if(e.key==="ArrowLeft"||e.key==="ArrowRight"){ e.preventDefault(); splitP=apply(splitP+(e.key==="ArrowLeft"?-2:2)); save(); }
+  });
+  // листът в прегледа се мащабира по ширината на дясната част (редовете се пренасят както в Word)
+  const wrap=document.querySelector(".paperwrap"), paper=document.querySelector(".paper");
+  const fit=()=>{ const w=wrap.clientWidth-28; paper.style.zoom = String(Math.max(0.5, Math.min(1.6, w/680))); };
+  let fitQ=0; const fitLater=()=>{ cancelAnimationFrame(fitQ); fitQ=requestAnimationFrame(fit); };
+  if(window.ResizeObserver) new ResizeObserver(fitLater).observe(wrap); else window.addEventListener("resize",fitLater);
+  fit();
+})();
+/* ============================ МАЩАБ НА ИНТЕРФЕЙСА ============================
+   Пази се само за това устройство. Първо отваряне на сензорно устройство с широк екран
+   (телефон + външен монитор) започва от 80%.                                               */
+(function(){
+  const KEY="mriKneeZoom";
+  let z=1;
+  const apply=(v,save)=>{
+    z=Math.round(Math.max(0.5,Math.min(1.3,v))*100)/100;
+    document.body.style.zoom=String(z);
+    document.documentElement.style.setProperty("--uiz",String(z));
+    $("zVal").textContent=Math.round(z*100)+"%";
+    if(save){ try{ localStorage.setItem(KEY,String(z)); }catch(e){} }
+    window.dispatchEvent(new Event("resize"));
+  };
+  let start=null;
+  try{ const v=parseFloat(localStorage.getItem(KEY)); if(v>=0.5&&v<=1.3) start=v; }catch(e){}
+  if(start===null){ const coarse=!!(window.matchMedia&&matchMedia("(pointer:coarse)").matches); start=(coarse&&window.innerWidth>=900)?0.8:1; }
+  apply(start,false);
+  $("zOut").addEventListener("click",()=>apply(z-0.1,true));
+  $("zIn").addEventListener("click",()=>apply(z+0.1,true));
+  $("zVal").addEventListener("click",()=>apply(1,true));
+  document.addEventListener("keydown",e=>{ if((e.ctrlKey||e.metaKey)&&e.altKey&&(e.key==="-"||e.key==="="||e.key==="+")){ e.preventDefault(); apply(z+(e.key==="-"?-0.1:0.1),true); } });
+})();
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="s"){ e.preventDefault(); saveDocx(); }
+  if((e.ctrlKey||e.metaKey) && e.shiftKey && e.key.toLowerCase()==="c"){ e.preventDefault(); copyBody(); }
+});
+</script>
+
+</body></html>

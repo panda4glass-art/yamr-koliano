@@ -189,7 +189,7 @@ html,button,.chip,.btn,input,select,textarea,label,output{touch-action:manipulat
         <div id="body" contenteditable="true" spellcheck="true" lang="bg"></div>
       </div>
     </div>
-    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 29.11-б</span></div>
+    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 29.11-в</span></div>
   </div>
 </main>
 
@@ -347,6 +347,7 @@ const SPEC = [
    {id:"bm_loc", t:"multi", l:"Едем", o:[["mfc","МФК"],["lfc","ЛФК"],["mtp","Медиално тиб. плато"],["ltp","Латерално тиб. плато"],["dltp","Дорзолатерално тиб. плато"],["pat","Патела"]]},
    {id:"bm_sub", t:"check", l:"", sub:1, text:"Субхондрално", show:s=>s.bm_loc.length>0},
    {id:"bm_comp", t:"check", l:"", sub:1, text:"Компресия на кортикалния слой", show:s=>s.bm_loc.length>0},
+   {id:"bm_def", t:"check", l:"Под дефекта", text:"Високосигнален фокус в областта на дефекта", show:s=>s.cart_def},
    {id:"bm_ost", t:"radio", l:"Остеофити", o:[["","Няма"],["n","Начални"],["e","Изразени"]]},
  ]},
  {title:"Колатерални връзки", rows:[
@@ -382,7 +383,7 @@ const D = {
   acl:"n", acl_b:"", acl_cyst:false, acl_cyst_loc:"tib", acl_cyst_sz:["",""], pcl:"n",
   cart_rp:"0", cart_tr:"0", cart_m:"0", cart_l:"0",
   cart_def:false, cart_def_t:"h", cart_def_loc:"mfc", cart_def_sz:["",""],
-  bm_loc:[], bm_sub:false, bm_comp:false, bm_ost:"",
+  bm_loc:[], bm_sub:false, bm_comp:false, bm_def:false, bm_ost:"",
   mcl:"n", lcl:"n", ret_m:"n", ret_l:"n", wib:"", ext:"n",
   oth:[], bak_sz:["",""], col_sz:["",""], free_f:"", free_c:"", oa:"", rest:false, rec:""
 };
@@ -567,7 +568,7 @@ function cartilage(){
     if(SET.scale.trim()) t += ` (${SET.scale.trim()})`;
     cs.push({t, mrt:true});
   }
-  if(def) cs.push({t:def, mrt:true});
+  if(def) cs.push({t: def + (S.bm_def ? " и наличие на субхондрален костномозъчен едем" : ""), mrt:true});
   return {f, c:cs};
 }
 
@@ -584,6 +585,10 @@ function boneMarrow(){
     parts.push(s);
     if(S.bm_comp) cs.push({t:`костномозъчен едем, свързан със счупване на костни трабекули, и лекостепенна компресия на кортикалния слой ${joinAnd(locs)}`, mrt:true});
     else cs.push({t:`${S.bm_sub?"субхондрален ":""}костномозъчен едем ${joinAnd(locs)}`, mrt:true});
+  }
+  if(S.cart_def && S.bm_def){
+    parts.push(locs.length ? "в областта на дефекта се вижда високосигнален фокус със сходни размери"
+      : "на коронарните STIR образи (техника, потискаща сигнала на мастната тъкан и чувствителна към наличие на течност), в областта на дефекта се вижда високосигнален фокус със сходни размери");
   }
   if(S.acl==="rn"||S.acl==="rc") parts.push("хомогенно безсигнален се изобразява артифициалният канал");
   if(S.bm_ost){ const w=S.bm_ost==="e"?"изразени":"начални"; parts.push(`${w} ръбови остеофити по изобразените кости`); cs.push({t:`${w} ръбови остеофити`, mrt:false}); }

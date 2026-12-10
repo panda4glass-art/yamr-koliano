@@ -198,7 +198,7 @@ html,button,.chip,.btn,input,select,textarea,label,output{touch-action:manipulat
         <div id="body" contenteditable="true" spellcheck="true" lang="bg"></div>
       </div>
     </div>
-    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 10.12-а</span></div>
+    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 10.12-б</span></div>
   </div>
 </main>
 
@@ -671,6 +671,7 @@ const EFF_F = {none:"Не се вижда значим ставен излив."
 const EFF_C = {small:"малък ставен излив", eff:"ставен излив", big:"изразен ставен излив"};
 
 /* Приоритет в заключението (важи само за заключението; находката запазва анатомичния си ред):
+   ставният излив е винаги пръв (извън подредбата), след него:
    1 скъсване · 2 остеохондрален дефект · 3 хондрален дефект · 4 костномозъчен едем · 5 дегенеративни промени ·
    6 всичко останало. В една група редовете следват реда на находката. */
 function concRank(t){
@@ -723,15 +724,16 @@ function build(){
   // --- заключение
   // заключението – по приоритет (concRank) или в ръчната подредба
   const E = EFF_C[S.eff];
-  const {items, manual} = concItems([["eff", E?[{t:E, mrt:false, k:"eff"}]:[]], ["men",men.c], ["cru",cru.c], ["car",car.c],
+  const {items, manual} = concItems([["men",men.c], ["cru",cru.c], ["car",car.c],
     ["bm",bm.c], ["col",col.c], ["ret",ret.c], ["ext",ext.c], ["oth",oth.c]]);
-  const nFind = items.filter(x=>x.k!=="eff").length;
+  const nFind = items.length;
   let C;
   if(S.oa){
-    const inner = items.map(x=>x.t).join(", ");
+    const inner = [E, ...items.map(x=>x.t)].filter(Boolean).join(", ");
     C = [`МРТ белези за ${S.oa} остеоартрит${inner?` (${inner})`:""}.`];
   } else {
     C=[]; let used=false;
+    if(E) C.push(cap(E)+".");   // ставният излив – винаги пръв
     items.forEach(fr=>{
       if(fr.mrt && !used){ C.push("МРТ белези за "+fr.t+"."); used=true; }
       else C.push(cap(fr.t)+".");
@@ -813,7 +815,7 @@ function renderOrder(focus){
   });
   const ft=document.createElement("div"); ft.className="cord-foot";
   const s=document.createElement("span");
-  s.textContent = manual ? "Ръчна подредба." : "Автоматично: скъсване → остеохондрален дефект → хондрален дефект → костномозъчен едем → дегенеративни промени → останалите.";
+  s.textContent = (S.eff!=="none" ? "Ставният излив е винаги пръв. " : "") + (manual ? "Ръчна подредба." : "Автоматично: скъсване → остеохондрален дефект → хондрален дефект → костномозъчен едем → дегенеративни промени → останалите.");
   ft.appendChild(s);
   if(manual){ const b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent="Автоматично";
     b.addEventListener("click",()=>{ S.c_ord=[]; refresh(); }); ft.appendChild(b); }

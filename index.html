@@ -54,6 +54,7 @@ body.resizing{user-select:none;cursor:col-resize}
 .cord-b:disabled{opacity:.25;cursor:default}
 .cord-foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:2px}
 .cord-foot .btn{font-size:12px;padding:4px 8px}
+.cord-warn{flex:1 1 100%;background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:6px 8px}
 @media (max-width:560px){.row{grid-template-columns:1fr}}
 .form{container-type:inline-size}
 @container (max-width:520px){.row{grid-template-columns:1fr;gap:4px}.row.sub>label.l{padding-left:0}}
@@ -198,7 +199,7 @@ html,button,.chip,.btn,input,select,textarea,label,output{touch-action:manipulat
         <div id="body" contenteditable="true" spellcheck="true" lang="bg"></div>
       </div>
     </div>
-    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 10.12-б</span></div>
+    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 10.12-в</span></div>
   </div>
 </main>
 
@@ -799,7 +800,7 @@ let ordSig = "";
 function renderOrder(focus){
   const row = document.querySelector('.row[data-id="c_ord"]'); if(!row) return;
   const {items, manual} = build();
-  const sig = JSON.stringify([items.map(x=>x.k+"|"+x.t), manual]);
+  const sig = JSON.stringify([items.map(x=>x.k+"|"+x.t), manual, manualEdit]);
   if(sig===ordSig && !focus) return;
   ordSig = sig;
   row.hidden = items.length<2;
@@ -817,6 +818,9 @@ function renderOrder(focus){
   const s=document.createElement("span");
   s.textContent = (S.eff!=="none" ? "Ставният излив е винаги пръв. " : "") + (manual ? "Ръчна подредба." : "Автоматично: скъсване → остеохондрален дефект → хондрален дефект → костномозъчен едем → дегенеративни промени → останалите.");
   ft.appendChild(s);
+  if(manualEdit){ const w=document.createElement("span"); w.className="cord-warn";
+    w.textContent="Текстът е коригиран ръчно, затова подредбата не се прилага към него. „Генерирай отново“ над текста я прилага, но изтрива ръчните корекции.";
+    ft.appendChild(w); }
   if(manual){ const b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent="Автоматично";
     b.addEventListener("click",()=>{ S.c_ord=[]; refresh(); }); ft.appendChild(b); }
   box.appendChild(ft);
@@ -828,6 +832,7 @@ function moveConc(i,d){
   [k[i],k[j]] = [k[j],k[i]]; S.c_ord = k;
   if(!build().manual) S.c_ord = [];   // върнато към автоматичния ред
   refresh(); renderOrder({i:j, d});
+  if(manualEdit) toast("Текстът е коригиран ръчно – подредбата ще се приложи след „Генерирай отново“.", 3500);
 }
 
 /* ============================ ФОРМА ============================ */
@@ -1330,7 +1335,7 @@ $("mShare").addEventListener("click", shareDocx);
   j.addEventListener("click",()=>{ if(onText) window.scrollTo({top:0,behavior:"smooth"}); else document.querySelector(".right").scrollIntoView({behavior:"smooth",block:"start"}); });
   window.addEventListener("scroll",upd,{passive:true}); upd();
 })();
-$("body").addEventListener("input",()=>{ manualEdit=true; $("edited").classList.add("on"); });
+$("body").addEventListener("input",()=>{ manualEdit=true; $("edited").classList.add("on"); renderOrder(); });
 $("btnRegen").addEventListener("click",()=>{
   const b=$("btnRegen");
   if(!b.dataset.arm){ b.dataset.arm="1"; b.textContent="Натисни пак – корекциите ще се изтрият"; setTimeout(()=>{ delete b.dataset.arm; b.textContent="Генерирай отново"; },4000); return; }

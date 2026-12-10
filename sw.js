@@ -1,5 +1,5 @@
 /* ЯМР коляно – service worker: работи без интернет; нова версия се предлага в страницата („Обнови“). */
-const VERSION = "10.12-б";
+const VERSION = "10.12-в";
 const CACHE = "yamr-koliano-" + VERSION;
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./maskable-512.png", "./apple-touch-icon.png"];
 

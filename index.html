@@ -45,6 +45,15 @@ body.resizing{user-select:none;cursor:col-resize}
 .row[hidden]{display:none}
 .row>label.l{color:var(--muted);font-size:13px}
 .row.sub>label.l{padding-left:12px}
+.cord{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cord-it{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:4px 6px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:2px 2px 2px 8px;background:var(--chip)}
+.cord-n{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.cord-t{font-size:13px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cord-b{border:none;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1;width:34px;height:32px;border-radius:6px;cursor:pointer}
+.cord-b:hover:not(:disabled){background:var(--accent-soft);color:var(--accent)}
+.cord-b:disabled{opacity:.25;cursor:default}
+.cord-foot{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:2px}
+.cord-foot .btn{font-size:12px;padding:4px 8px}
 @media (max-width:560px){.row{grid-template-columns:1fr}}
 .form{container-type:inline-size}
 @container (max-width:520px){.row{grid-template-columns:1fr;gap:4px}.row.sub>label.l{padding-left:0}}
@@ -189,7 +198,7 @@ html,button,.chip,.btn,input,select,textarea,label,output{touch-action:manipulat
         <div id="body" contenteditable="true" spellcheck="true" lang="bg"></div>
       </div>
     </div>
-    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 29.11-г</span></div>
+    <div class="hint">Текстът може да се редактира директно преди запис/копиране.<span class="kb"> <kbd>Ctrl/⌘+S</kbd> – .docx, <kbd>Ctrl/⌘+Shift+C</kbd> – копиране.</span> <span style="opacity:.6">· версия 10.12-а</span></div>
   </div>
 </main>
 
@@ -369,6 +378,7 @@ const SPEC = [
  ]},
  {title:"Заключение", rows:[
    {id:"oa", t:"radio", l:"Остеоартрит (обобщение)", o:[["","—"],["начален","Начален"],["умерен","Умерен"],["изразен","Изразен"]]},
+   {id:"c_ord", t:"order", l:"Подредба"},
    {id:"rest", t:"check", l:"", text:"„Нормално изобразяване на останалите интра- и екстраартикуларни структури“"},
    {id:"free_c", t:"area", l:"Свободен текст – заключение", ph:"Добавя се в края на заключението"},
    {id:"rec", t:"text", l:"Препоръка", ph:"по избор", list:"recList"},
@@ -386,7 +396,7 @@ const D = {
   cart_def:false, cart_def_t:"h", cart_def_loc:"mfc", cart_def_fac:"", cart_def_sz:["",""],
   bm_loc:[], bm_sub:false, bm_comp:false, bm_def:false, bm_ost:"",
   mcl:"n", lcl:"n", ret_m:"n", ret_l:"n", wib:"", ext:"n",
-  oth:[], bak_sz:["",""], col_sz:["",""], free_f:"", free_c:"", oa:"", rest:false, rec:""
+  oth:[], bak_sz:["",""], col_sz:["",""], free_f:"", free_c:"", oa:"", rest:false, rec:"", c_ord:[]
 };
 const clone = o => JSON.parse(JSON.stringify(o));
 let S = clone(D);
@@ -473,19 +483,19 @@ function menisci(){
   if(M.st==="n" && Lt.st==="n") return {f:"Менискуси – нормално хомогенно безсигнални се изобразяват рогата и телата на двата менискуса.", c:[]};
   if(M.st===Lt.st && !["bh","pm"].includes(M.st) && sameLoc && M.ty===Lt.ty && M.cy===Lt.cy){
     const r = menText(M.st, M.loc, M.ty, M.cy, "both");
-    return {f:`Менискуси – ${r.f}.`, c:r.c?[r.c]:[]};
+    return {f:`Менискуси – ${r.f}.`, c:r.c?[{...r.c, k:"men"}]:[]};
   }
   const parts=[], cs=[];
-  if(M.st!=="n"){ const r=menText(M.st,M.loc,M.ty,M.cy,"m"); parts.push(r.f); if(r.c) cs.push(r.c); }
+  if(M.st!=="n"){ const r=menText(M.st,M.loc,M.ty,M.cy,"m"); parts.push(r.f); if(r.c) cs.push({...r.c, k:"men_m"}); }
   else parts.push("нормално хомогенно безсигнален се изобразява медиалният менискус");
-  if(Lt.st!=="n"){ const r=menText(Lt.st,Lt.loc,Lt.ty,Lt.cy,"l"); parts.push(r.f); if(r.c) cs.push(r.c); }
+  if(Lt.st!=="n"){ const r=menText(Lt.st,Lt.loc,Lt.ty,Lt.cy,"l"); parts.push(r.f); if(r.c) cs.push({...r.c, k:"men_l"}); }
   else parts.push("нормално хомогенно безсигнален се изобразява латералният менискус");
   // нормалният менискус – след патологичния
   if(M.st==="n") parts.reverse();
   // две скъсвания без уточнен тип -> едно изречение в заключението
   let cc = cs;
   if(cs.length===2 && cs[0].tear && cs[1].tear){
-    cc = [{t:`скъсване на ${cs[0].loc} на ${cs[0].a} и на ${cs[1].loc} на ${cs[1].a}`, mrt:true}];
+    cc = [{t:`скъсване на ${cs[0].loc} на ${cs[0].a} и на ${cs[1].loc} на ${cs[1].a}`, mrt:true, k:"men"}];
   }
   return {f:"Менискуси – "+parts[0]+". "+parts.slice(1).map(cap).join(". ")+".", c:cc};
 }
@@ -512,12 +522,14 @@ function cruciates(){
     case "rn": a="нормално изобразяване на реконструираната предна кръстосана връзка"; cs.push({t:"състояние след реконструкция на предната кръстосана връзка – нормално изобразяване на графта", mrt:false}); break;
     case "rc": a="реконструираната предна кръстосана връзка се изобразява с неравен контур и фокуси на повишен сигнален интензитет (СИ) по хода си"; cs.push({t:"промени по хода на графта след реконструкция на предната кръстосана връзка", mrt:true}); break;
   }
+  cs.forEach(x=>x.k=x.k||"acl");
   let p="";
   switch(S.pcl){
     case "deg": p="задната кръстосана връзка се изобразява задебелена, с фокуси на повишен сигнален интензитет (СИ)"; cs.push({t:"дегенеративни промени по хода на задната кръстосана връзка", mrt:true}); break;
     case "part": p="задната кръстосана връзка се изобразява задебелена, с неравен контур и високосигнални промени по хода си"; cs.push({t:"частично скъсване на задната кръстосана връзка", mrt:true}); break;
     case "tear": p="задната кръстосана връзка не се проследява в непрекъснатост"; cs.push({t:"скъсване на задната кръстосана връзка", mrt:true}); break;
   }
+  cs.forEach(x=>x.k=x.k||"pcl");
   if(S.acl==="n" && S.pcl==="n") return {f:"Кръстосани връзки – нормално изобразяване.", c:[]};
   const first = S.acl==="n" ? "нормално изобразяване на предната кръстосана връзка" : a;
   const second = S.pcl==="n" ? "ЗКВ – нормално изобразяване" : cap(p);
@@ -569,9 +581,9 @@ function cartilage(){
     if(gs.length===1 && groups[gs[0]].length===1 && groups[gs[0]][0]==="rp") t=`ретропателарна хондропатия ${ROM[gs[0]]} степен`;
     else t = "хондропатия "+gs.map(g=>`${ROM[g]} степен ${cartLocPhrase(groups[g], true)}`).join(", ");
     if(SET.scale.trim()) t += ` (${SET.scale.trim()})`;
-    cs.push({t, mrt:true});
+    cs.push({t, mrt:true, k:"chp"});
   }
-  if(def) cs.push({t: def + (S.bm_def ? " и наличие на субхондрален костномозъчен едем" : ""), mrt:true});
+  if(def) cs.push({t: def + (S.bm_def ? " и наличие на субхондрален костномозъчен едем" : ""), mrt:true, k:"def"});
   return {f, c:cs};
 }
 
@@ -594,7 +606,8 @@ function boneMarrow(){
       : "на коронарните STIR образи (техника, потискаща сигнала на мастната тъкан и чувствителна към наличие на течност), в областта на дефекта се вижда високосигнален фокус със сходни размери");
   }
   if(S.acl==="rn"||S.acl==="rc") parts.push("хомогенно безсигнален се изобразява артифициалният канал");
-  if(S.bm_ost){ const w=S.bm_ost==="e"?"изразени":"начални"; parts.push(`${w} ръбови остеофити по изобразените кости`); cs.push({t:`${w} ръбови остеофити`, mrt:false}); }
+  if(S.bm_ost){ const w=S.bm_ost==="e"?"изразени":"начални"; parts.push(`${w} ръбови остеофити по изобразените кости`); cs.push({t:`${w} ръбови остеофити`, mrt:false, k:"ost"}); }
+  cs.forEach(x=>x.k=x.k||"bme");
   if(!parts.length) return {f:"Костен мозък – нормално изобразяване.", c:[]};
   return {f:"Костен мозък – "+parts[0]+(parts.length>1?". "+parts.slice(1).map(cap).join(". "):"")+".", c:cs};
 }
@@ -604,7 +617,7 @@ function collaterals(){
   const cs=[]; let fm="", fl="";
   if(S.mcl==="ed" && S.lcl==="ed"){
     return {f:"Колатерални връзки – на коронарните образи по хода на двете колатерални връзки и в надлежащите им меки тъкани се вижда лекостепенно усилване на СИ, самите връзки се проследяват хомогенно безсигнални.",
-      c:[{t:"едемни промени по хода на двете колатерални връзки и в надлежащите им меки тъкани", mrt:true}]};
+      c:[{t:"едемни промени по хода на двете колатерални връзки и в надлежащите им меки тъкани", mrt:true, k:"col"}]};
   }
   switch(S.mcl){
     case "ed": fm="на коронарните образи по хода на медиалната колатерална връзка и в надлежащите ѝ меки тъкани се вижда усилване на СИ, самата връзка се проследява хомогенно безсигнална"; cs.push({t:"едемни промени по хода на медиалната колатерална връзка и в надлежащите ѝ меки тъкани", mrt:true}); break;
@@ -612,10 +625,12 @@ function collaterals(){
     case "spl": fm="на коронарните образи медиалната колатерална връзка се изобразява разслоена, с неравен контур и с високосигнални промени по хода и в надлежащите ѝ меки тъкани"; cs.push({t:"частично скъсване на медиалната колатерална връзка и едемни промени по хода и в надлежащите ѝ меки тъкани", mrt:true}); break;
     case "hi": fm="на коронарните образи от медиалната колатерална връзка се изобразяват само отделни фибри с неравен контур и с високосигнални промени по хода и в надлежащите ѝ меки тъкани"; cs.push({t:"високостепенно скъсване на медиалната колатерална връзка (изобразяват се само отделни фибри)", mrt:true}); break;
   }
+  cs.forEach(x=>x.k=x.k||"mcl");
   switch(S.lcl){
     case "ed": fl="по хода на латералната колатерална връзка и в надлежащите ѝ меки тъкани се вижда усилване на СИ, самата връзка се проследява хомогенно безсигнална"; cs.push({t:"едемни промени по хода на латералната колатерална връзка и в надлежащите ѝ меки тъкани", mrt:true}); break;
     case "part": fl="латералната колатерална връзка се изобразява неравномерно изтънена, с неравен контур и с високосигнални промени по хода и в надлежащите ѝ меки тъкани"; cs.push({t:"частично скъсване на латералната колатерална връзка", mrt:true}); break;
   }
+  cs.forEach(x=>x.k=x.k||"lcl");
   if(!fm && !fl) return {f:"Колатерални връзки – нормално изобразяване.", c:[]};
   const p=[]; p.push(fm||"нормално изобразяване на медиалната колатерална връзка"); p.push(fl?cap(fl):"Нормално изобразяване на латералната колатерална връзка");
   return {f:"Колатерални връзки – "+p.join(". ")+".", c:cs};
@@ -624,8 +639,8 @@ function collaterals(){
 /* ---------- ретинакулуми / екстензорен ---------- */
 function retinacula(){
   const p=[], cs=[];
-  if(S.ret_m==="part"){ p.push("на аксиалните образи медиалният ретинакулум се изобразява по цялото си протежение неравномерно изтънен и с неравен контур"); cs.push({t:"частично скъсване на медиалния ретинакулум", mrt:true}); }
-  if(S.ret_l==="part"){ p.push("на аксиалните образи латералният ретинакулум се изобразява неравномерно изтънен и с неравен контур"); cs.push({t:"частично скъсване на латералния ретинакулум", mrt:true}); }
+  if(S.ret_m==="part"){ p.push("на аксиалните образи медиалният ретинакулум се изобразява по цялото си протежение неравномерно изтънен и с неравен контур"); cs.push({t:"частично скъсване на медиалния ретинакулум", mrt:true, k:"ret_m"}); }
+  if(S.ret_l==="part"){ p.push("на аксиалните образи латералният ретинакулум се изобразява неравномерно изтънен и с неравен контур"); cs.push({t:"частично скъсване на латералния ретинакулум", mrt:true, k:"ret_l"}); }
   if(!p.length) return {f:null, c:[]};
   return {f:"Ретинакулуми – "+p[0]+(p[1]?". "+cap(p[1]):"")+".", c:cs};
 }
@@ -655,6 +670,41 @@ function others(){
 const EFF_F = {none:"Не се вижда значим ставен излив.", small:"Малък ставен излив.", eff:"Ставен излив.", big:"Изразен ставен излив."};
 const EFF_C = {small:"малък ставен излив", eff:"ставен излив", big:"изразен ставен излив"};
 
+/* Приоритет в заключението (важи само за заключението; находката запазва анатомичния си ред):
+   1 скъсване · 2 остеохондрален дефект · 3 хондрален дефект · 4 костномозъчен едем · 5 дегенеративни промени ·
+   6 всичко останало. В една група редовете следват реда на находката. */
+function concRank(t){
+  if(/суспектна за скъсване/.test(t)) return 1.5;   // след сигурните скъсвания
+  if(/скъсване/.test(t)) return 1;
+  if(/^остеохондрален дефект/.test(t)) return 2;
+  if(/^хондрален дефект/.test(t)) return 3;
+  if(/костномозъчен едем/.test(t)) return 4;
+  if(/дегенератив|дегенерация|хондропатия|остеофити/.test(t)) return 5;
+  return 6;
+}
+// Редовете на заключението: автоматично по приоритет или в ръчната подредба (S.c_ord – ключове).
+// Нов ред, който го няма в ръчната подредба, застава след реда, който го предхожда в автоматичната.
+function concItems(secs){
+  const it=[], seen={};
+  secs.forEach(([s,arr])=>arr.forEach(x=>{
+    let k = x.k || (s+":"+String(x.t).split(" ")[0]);
+    if(seen[k]) k += "#"+(++seen[k]); else seen[k]=1;
+    it.push({...x, k, r:concRank(x.t), n:it.length});
+  }));
+  const auto = it.slice().sort((a,b)=>a.r-b.r || a.n-b.n);
+  const ord = Array.isArray(S.c_ord) ? S.c_ord : [];
+  if(!ord.length) return {items:auto, manual:false};
+  const byK = Object.fromEntries(it.map(x=>[x.k,x]));
+  const L = ord.filter((k,i)=>byK[k] && ord.indexOf(k)===i).map(k=>byK[k]);
+  auto.forEach((x,ai)=>{
+    if(L.includes(x)) return;
+    let pos=0;
+    for(let j=ai-1;j>=0;j--){ const q=L.indexOf(auto[j]); if(q>=0){ pos=q+1; break; } }
+    L.splice(pos,0,x);
+  });
+  return {items:L, manual: L.some((x,i)=>x!==auto[i])};
+}
+
 const CYR = "Ѐ-ӿ";
 const BARE_SI = new RegExp(`(^|[^${CYR}(])СИ(?![${CYR})])`);
 function build(){
@@ -671,26 +721,27 @@ function build(){
     if(!seen && BARE_SI.test(F[i])){ F[i]=F[i].replace(BARE_SI,"$1сигнален интензитет (СИ)"); seen=true; }
   }
   // --- заключение
-  // заключението следва реда на находката
-  const frs = [...men.c, ...cru.c, ...car.c, ...bm.c, ...col.c, ...ret.c, ...ext.c, ...oth.c];
+  // заключението – по приоритет (concRank) или в ръчната подредба
   const E = EFF_C[S.eff];
+  const {items, manual} = concItems([["eff", E?[{t:E, mrt:false, k:"eff"}]:[]], ["men",men.c], ["cru",cru.c], ["car",car.c],
+    ["bm",bm.c], ["col",col.c], ["ret",ret.c], ["ext",ext.c], ["oth",oth.c]]);
+  const nFind = items.filter(x=>x.k!=="eff").length;
   let C;
   if(S.oa){
-    const inner = [E, ...frs.map(x=>x.t)].filter(Boolean).join(", ");
+    const inner = items.map(x=>x.t).join(", ");
     C = [`МРТ белези за ${S.oa} остеоартрит${inner?` (${inner})`:""}.`];
   } else {
     C=[]; let used=false;
-    if(E) C.push(cap(E)+".");
-    frs.forEach(fr=>{
+    items.forEach(fr=>{
       if(fr.mrt && !used){ C.push("МРТ белези за "+fr.t+"."); used=true; }
       else C.push(cap(fr.t)+".");
     });
-    if(!frs.length) C.push(E ? "Нормално изобразяване на останалите интра- и екстраартикуларни структури." : "Нормално изобразяване на интра- и екстраартикуларните структури на колянната става.");
+    if(!nFind) C.push(E ? "Нормално изобразяване на останалите интра- и екстраартикуларни структури." : "Нормално изобразяване на интра- и екстраартикуларните структури на колянната става.");
     else if(S.rest) C.push("Нормално изобразяване на останалите интра- и екстраартикуларни структури.");
   }
   if(S.oa && S.rest) C.push("Нормално изобразяване на останалите интра- и екстраартикуларни структури.");
   if(S.free_c.trim()) C.push(endDot(S.free_c.trim()));
-  return {F, C: C.join(" ")};
+  return {F, C: C.join(" "), items, manual};
 }
 
 /* ============================ ПРЕГЛЕД (HTML) ============================ */
@@ -739,6 +790,42 @@ function refresh(){
   if(["deg","sus","tear","cx","pm"].includes(S.men_l) && !S.men_l_loc.length) w.push("Избери локализация за латералния менискус.");
   $("warns").innerHTML = w.length ? "<ul>"+w.map(x=>`<li>${esc(x)}</li>`).join("")+"</ul>" : "";
   if(!manualEdit) $("body").innerHTML = bodyHTML();
+  renderOrder();
+}
+/* ---------- ръчна подредба на заключението ---------- */
+let ordSig = "";
+function renderOrder(focus){
+  const row = document.querySelector('.row[data-id="c_ord"]'); if(!row) return;
+  const {items, manual} = build();
+  const sig = JSON.stringify([items.map(x=>x.k+"|"+x.t), manual]);
+  if(sig===ordSig && !focus) return;
+  ordSig = sig;
+  row.hidden = items.length<2;
+  const box = row.querySelector(".cord"); box.textContent="";
+  const btn = (txt, lbl, dis, fn) => { const b=document.createElement("button"); b.type="button"; b.className="cord-b"; b.textContent=txt;
+    b.title=lbl; b.setAttribute("aria-label", lbl); b.disabled=dis; b.addEventListener("click", fn); return b; };
+  items.forEach((x,i)=>{
+    const it=document.createElement("div"); it.className="cord-it";
+    const n=document.createElement("span"); n.className="cord-n"; n.textContent=(i+1)+".";
+    const tx=document.createElement("span"); tx.className="cord-t"; tx.textContent=cap(x.t); tx.title=cap(x.t);
+    it.append(n, tx, btn("↑","Нагоре",i===0,()=>moveConc(i,-1)), btn("↓","Надолу",i===items.length-1,()=>moveConc(i,1)));
+    box.appendChild(it);
+  });
+  const ft=document.createElement("div"); ft.className="cord-foot";
+  const s=document.createElement("span");
+  s.textContent = manual ? "Ръчна подредба." : "Автоматично: скъсване → остеохондрален дефект → хондрален дефект → костномозъчен едем → дегенеративни промени → останалите.";
+  ft.appendChild(s);
+  if(manual){ const b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent="Автоматично";
+    b.addEventListener("click",()=>{ S.c_ord=[]; refresh(); }); ft.appendChild(b); }
+  box.appendChild(ft);
+  if(focus){ const bs=box.querySelectorAll(".cord-it")[focus.i]?.querySelectorAll(".cord-b"); const b=bs&&bs[focus.d<0?0:1]; if(b && !b.disabled) b.focus(); }
+}
+function moveConc(i,d){
+  const {items} = build(); const k = items.map(x=>x.k); const j=i+d;
+  if(j<0 || j>=k.length) return;
+  [k[i],k[j]] = [k[j],k[i]]; S.c_ord = k;
+  if(!build().manual) S.c_ord = [];   // върнато към автоматичния ред
+  refresh(); renderOrder({i:j, d});
 }
 
 /* ============================ ФОРМА ============================ */
@@ -784,6 +871,8 @@ function buildForm(){
       } else if(r.t==="select"){
         const s=document.createElement("select"); r.o.forEach(([v,l])=>{const o=document.createElement("option"); o.value=v; o.textContent=l; s.appendChild(o);});
         s.addEventListener("change",()=>{S[r.id]=s.value; refresh();}); box.appendChild(s);
+      } else if(r.t==="order"){
+        box.className="cord";
       } else if(r.t==="pair"){
         box.className="pair";
         box.innerHTML=`<input type="number" class="sz" min="0" placeholder="мм"><span>/</span><input type="number" class="sz" min="0" placeholder="мм"><span class="hint">мм</span>`;
@@ -812,6 +901,7 @@ function syncRow(id){
   else if(r.t==="area"){ row.querySelector("textarea").value=S[id]; }
   else if(r.t==="select"){ row.querySelector("select").value=S[id]; }
   else if(r.t==="pair"){ const [a,b]=row.querySelectorAll("input"); a.value=S[id][0]; b.value=S[id][1]; }
+  else if(r.t==="order"){ ordSig=""; renderOrder(); }
   else if(r.t==="patient"){ $("f_name").value=S.name; $("f_age").value=S.age; $("f_date").value=S.date; }
 }
 function syncAll(){ Object.keys(ROWS).forEach(syncRow); }
